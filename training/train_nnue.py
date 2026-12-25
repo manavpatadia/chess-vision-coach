@@ -316,7 +316,8 @@ def main() -> None:
 
     # Validate on self-play positions when there are enough of them.
     pool = np.flatnonzero(is_selfplay) if is_selfplay.sum() >= 5_000 else np.arange(count)
-    n_val = max(2_000, len(pool) // 10 if pool.size < count else count // 30)
+    n_val = max(500, len(pool) // 10) if pool.size < count else max(2_000, count // 30)
+    n_val = min(n_val, max(1, len(pool) // 5))          # small datasets: keep 80% for training
     val_idx = rng.choice(pool, size=n_val, replace=False)
     train_mask = np.ones(count, dtype=bool)
     train_mask[val_idx] = False
