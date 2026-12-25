@@ -59,7 +59,15 @@ def test_explicit_path_wins(tmp_path):
 def test_missing_engine_gives_a_helpful_error(monkeypatch):
     monkeypatch.setattr(engine_module, "find_stockfish", lambda _preferred="": None)
     with pytest.raises(EngineNotFoundError, match="stockfishchess.org"):
-        analyse_position(chess.Board(), SETTINGS)
+        analyse_position(chess.Board(), SETTINGS, engine="stockfish")
+
+
+def test_engine_problem_reports_what_is_missing(monkeypatch):
+    from chess_coach.engine import engine_problem
+    assert engine_problem("shatranj", SETTINGS) == ""
+    monkeypatch.setattr(engine_module, "find_stockfish", lambda _preferred="": None)
+    assert "Stockfish was not found" in engine_problem("stockfish", SETTINGS)
+    assert engine_problem("shatranj", SETTINGS) == ""      # our engine needs no download
 
 
 def test_game_over_positions_need_no_engine(monkeypatch):
@@ -78,7 +86,7 @@ def test_illegal_position_is_refused():
 @needs_stockfish
 def test_finds_mate_in_one():
     board = chess.Board("r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4")
-    report = analyse_position(board, SETTINGS, lines=3, think_time=0.5)
+    report = analyse_position(board, SETTINGS, lines=3, think_time=0.5, engine="stockfish")
     assert report.lines[0].san == "Qxf7#"
     assert report.lines[0].mate == 1
     assert len(report.lines) == 3
@@ -87,7 +95,7 @@ def test_finds_mate_in_one():
 @needs_stockfish
 def test_threat_of_mate_is_reported():
     board = chess.Board("r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3")
-    report = analyse_position(board, SETTINGS, think_time=0.5)
+    report = analyse_position(board, SETTINGS, think_time=0.5, engine="stockfish")
     assert report.threat.level == "serious"
     assert report.threat.san == "Qxf7#"
     assert report.lines[0].san in ("g6", "Qe7", "Qf6", "Nh6")
@@ -98,7 +106,7 @@ def test_big_advantage_is_not_mistaken_for_a_threat():
     # White has Nc6+ winning the queen; Black's "threat" after a pass is just
     # a quiet developing move and must not be reported as serious.
     board = chess.Board("rnbqkb1r/pppp1ppp/5n2/4N3/8/8/PPPPQPPP/RNB1KB1R w KQkq - 2 5")
-    report = analyse_position(board, SETTINGS, think_time=0.5)
+    report = analyse_position(board, SETTINGS, think_time=0.5, engine="stockfish")
     assert report.lines[0].san == "Nc6+"
     assert report.threat.level == "none"
 
@@ -106,6 +114,6 @@ def test_big_advantage_is_not_mistaken_for_a_threat():
 @needs_stockfish
 def test_in_check_is_reported():
     board = chess.Board("rnbqkbnr/ppp2ppp/8/1B1pp3/4P3/8/PPPP1PPP/RNBQK1NR b KQkq - 1 3")
-    report = analyse_position(board, SETTINGS, think_time=0.3)
+    report = analyse_position(board, SETTINGS, think_time=0.3, engine="stockfish")
     assert report.threat.level == "in_check"
     assert report.lines

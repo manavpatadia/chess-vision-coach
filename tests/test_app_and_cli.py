@@ -27,7 +27,7 @@ def run_script(*args: str) -> subprocess.CompletedProcess:
 def test_cli_analyses_a_screenshot(tmp_path):
     svg = tmp_path / "result.svg"
     result = run_script("scripts/analyse.py", "--image", "samples/white_discovered_check.png",
-                        "--time", "0.5", "--svg", str(svg))
+                        "--engine", "stockfish", "--time", "0.5", "--svg", str(svg))
     assert result.returncode == 0, result.stdout + result.stderr
     assert "Why **Nc6+** is the best move" in result.stdout
     assert svg.read_text(encoding="utf-8").startswith("<svg")
@@ -37,7 +37,7 @@ def test_cli_analyses_a_screenshot(tmp_path):
 def test_cli_accepts_a_fen():
     result = run_script("scripts/analyse.py", "--fen",
                         "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4",
-                        "--time", "0.3")
+                        "--engine", "stockfish", "--time", "0.3")
     assert result.returncode == 0, result.stdout + result.stderr
     assert "Qxf7#" in result.stdout
 
@@ -64,6 +64,7 @@ def test_streamlit_app_end_to_end():
     assert not app.exception
 
     app.selectbox(key="sample_choice").set_value("black_defend_threat.png").run()
+    app.radio(key="engine_choice").set_value("stockfish").run()
     assert not app.exception
     assert app.text_input(key="fen_box").value.startswith("r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b")
 
@@ -87,3 +88,24 @@ def test_streamlit_app_rejects_a_non_board_image():
     app.file_uploader(key="game_file").upload("blank.png", png.tobytes(), "image/png").run()
     assert not app.exception
     assert any("Could not find a chessboard" in e.value for e in app.error)
+
+
+def test_cli_with_our_own_engine():
+    result = run_script("scripts/analyse.py", "--image", "samples/white_mate_in_one.png",
+                        "--engine", "shatranj", "--time", "0.5")
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "Engine     : Shatranj" in result.stdout
+    assert "Qxf7#" in result.stdout
+
+
+def test_streamlit_app_with_our_own_engine():
+    from streamlit.testing.v1 import AppTest
+
+    app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=120)
+    app.run()
+    app.selectbox(key="sample_choice").set_value("white_discovered_check.png").run()
+    app.radio(key="engine_choice").set_value("shatranj").run()
+    next(b for b in app.button if b.label == "Analyse position").click().run()
+    assert not app.exception
+    assert {m.label: m.value for m in app.metric}["Best move"] == "Nc6+"
+    assert any("Shatranj" in c.value for c in app.caption)

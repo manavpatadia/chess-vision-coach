@@ -94,8 +94,8 @@ def test_threat_facts_describe_the_opponents_idea():
 def test_move_that_blocks_the_threat_is_recognised():
     board = chess.Board("r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3")
     threat = chess.Move.from_uci("h5f7")
-    good = move_facts(board, chess.Move.from_uci("g7g6"), threat=threat, threat_was_mate=True)
-    bad = move_facts(board, chess.Move.from_uci("a7a6"), threat=threat, threat_was_mate=True)
+    good = move_facts(board, chess.Move.from_uci("g7g6"), threat=threat, threat_mate_in=1)
+    bad = move_facts(board, chess.Move.from_uci("a7a6"), threat=threat, threat_mate_in=1)
     assert good.stops_threat is True
     assert bad.stops_threat is False
 
