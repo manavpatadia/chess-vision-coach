@@ -46,8 +46,7 @@ def test_finds_engine_in_project_engines_folder(tmp_path, monkeypatch):
     (folder / "stockfish.h").write_text("source file, must be ignored")
     monkeypatch.setattr(engine_module, "ENGINES_DIR", tmp_path / "engines")
     monkeypatch.setattr(engine_module.shutil, "which", lambda _name: None)
-    monkeypatch.setattr(engine_module.Path, "is_file",
-                        lambda self: os.path.isfile(self) and not str(self).startswith(("/usr", "/opt")))
+    monkeypatch.setattr(engine_module, "COMMON_LOCATIONS", ())
     assert find_stockfish() == str(fake)
 
 

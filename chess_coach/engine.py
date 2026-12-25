@@ -42,6 +42,10 @@ from .tactics import material_gain
 MATE_VALUE = 100_000
 
 
+# Where package managers usually put Stockfish (apt, Homebrew, manual installs).
+COMMON_LOCATIONS = ("/usr/games/stockfish", "/usr/local/bin/stockfish",
+                    "/opt/homebrew/bin/stockfish", "/usr/bin/stockfish")
+
 _NOT_ENGINE_SUFFIXES = {".h", ".cpp", ".c", ".txt", ".md", ".zip", ".tar", ".gz",
                         ".nnue", ".py", ".sh", ".bat", ".html", ".pdf"}
 
@@ -178,8 +182,7 @@ def find_stockfish(preferred: str = "") -> str | None:
     if on_path:
         return on_path
 
-    for common in ("/usr/games/stockfish", "/usr/local/bin/stockfish",
-                   "/opt/homebrew/bin/stockfish", "/usr/bin/stockfish"):
+    for common in COMMON_LOCATIONS:
         if Path(common).is_file() and os.access(common, os.X_OK):
             return common
 

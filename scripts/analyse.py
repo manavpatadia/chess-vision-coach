@@ -64,6 +64,9 @@ def main() -> int:
         Process exit code (0 = success).
     """
     args = parse_args()
+    # Never crash on a console that cannot show a character (old Windows code pages).
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(errors="replace")
     settings = load_settings()
     white_at_bottom = True
 
