@@ -1,0 +1,440 @@
+[Event "Shatranj test match"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "1"]
+[White "shatranj"]
+[Black "shatranj-linear"]
+[Result "1-0"]
+[TimeControl "depth 4"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. d3 Nf6 5. a3 d5 6. exd5 Nxd5 7. O-O O-O 8. Nc3 Nxc3 9. bxc3 Bf5 10. Re1 Re8 11. Qe2 Rc8 12. Ng5 Bg6 13. Ne4 Bxe4 14. dxe4 Qe7 15. Rd1 h6 16. Bb5 a6 17. Bxc6 bxc6 18. Qg4 Qf6 19. Be3 Bxe3 20. fxe3 Qg5 21. Qxg5 hxg5 22. Rd7 g4 23. Rf1 f6 24. g3 a5 25. Kg2 Red8 26. Rfd1 Rxd7 27. Rxd7 a4 28. c4 g6 29. c5 f5 30. exf5 gxf5 31. e4 fxe4 32. Re7 Kf8 33. Re6 e3 34. Rxe5 Re8 35. Rxe8+ Kxe8 36. Kf1 Kf7 37. Ke2 Kf6 38. Kxe3 Ke5 39. c3 Kd5 40. Kf4 Kc4 41. Kxg4 Kxc3 42. Kf5 Kd4 43. g4 Kxc5 44. g5 Kd4 45. g6 Kc3 46. g7 Kb2 47. g8=Q Kxa3 48. h4 c5 49. Ke5 Kb2 50. Qb8+ Kc3 51. Qa7 Kb4 52. Qxc7 a3 53. Qb6+ Kc3 54. Qxc5+ Kb3 55. Qb5+ Kc3 56. Qa4 Kb2 57. Qb4+ Kc1 58. Qxa3+ Kb1 59. Qb3+ Kc1 60. Kf6 Kd2 61. Qb1 Ke2 62. h5 Kf2 63. Kg6 Kg2 64. h6 Kg3 65. h7 Kf3 66. Qa2 Kg4 67. Qf2 Kh3 68. h8=Q+ Kg4 69. Qc8# 1-0
+
+[Event "Shatranj test match"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "2"]
+[White "shatranj-linear"]
+[Black "shatranj"]
+[Result "1-0"]
+[TimeControl "depth 4"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. O-O d6 5. Nc3 a6 6. Na4 Ba7 7. Re1 b5 8. Bd5 Nge7 9. Nc3 O-O 10. d3 Nxd5 11. Nxd5 Rb8 12. Bg5 f6 13. Bd2 Be6 14. a4 bxa4 15. Rxa4 Bc8 16. Bc3 Qd7 17. Qd2 Ra8 18. Rc4 Bb7 19. d4 exd4 20. Nxd4 Rae8 21. Nf5 Bb8 22. Qf4 a5 23. h4 Kh8 24. h5 Nb4 25. Nxb4 axb4 26. Rxb4 Bc6 27. Nd4 h6 28. Nxc6 Qxc6 29. Qf5 Qa6 30. Qd7 Qa7 31. Rb5 Re5 32. Bxe5 dxe5 33. Qe7 Kg8 34. Qe6+ Kh8 35. c3 Qa4 36. c4 Qc2 37. Qe7 Kg8 38. b3 Ba7 39. c5 Qd2 40. Qe6+ Kh8 41. Rf1 Kh7 42. Qe7 Rb8 43. Rxb8 Bxb8 44. Qe8 Ba7 45. c6 Bc5 46. Qf7 Bd6 47. Qg6+ Kg8 48. Qe8+ Bf8 49. Qc8 Qb2 50. Qe6+ Kh7 51. Qf7 Bb4 52. Rd1 Bd2 53. Qxc7 Qc2 54. Rf1 Bg5 55. Qd6 Bd2 56. b4 Bf4 57. c7 Bc1 58. Qd8 Ba3 59. c8=Q Qxc8 60. Qxc8 Bxb4 61. Qe8 Bd2 62. Rd1 Ba5 63. Rd7 Be1 64. Qg6+ Kh8 65. Rd8# 1-0
+
+[Event "Shatranj test match"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "3"]
+[White "shatranj"]
+[Black "shatranj-linear"]
+[Result "0-1"]
+[TimeControl "depth 4"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Bxc6 dxc6 5. Nc3 Nf6 6. Nxe5 Bb4 7. O-O O-O 8. d4 Bxc3 9. bxc3 Nxe4 10. Qf3 Qd5 11. Ba3 Nd6 12. Qxd5 cxd5 13. Rad1 Bf5 14. Rfe1 Bxc2 15. Rd2 Be4 16. f3 Bg6 17. c4 dxc4 18. Nd7 c3 19. Rdd1 c2 20. Rd2 Nc4 21. Nxf8 Nxd2 22. Nxg6 hxg6 23. Bc1 Nc4 24. Re2 Rd8 25. d5 Rxd5 26. Rxc2 Rd1+ 27. Kf2 Rd4 28. g3 c5 29. h4 b5 30. Bg5 Rd1 31. Ke2 Rb1 32. Be3 Nxe3 33. Kxe3 c4 34. Rd2 c3 35. Rd8+ Kh7 36. Rc8 b4 37. Kd3 Rg1 38. Re8 Rxg3 39. Kc2 Rxf3 40. Kb3 a5 41. a3 bxa3 42. Kxa3 Rf2 43. Kb3 c2 44. Rc8 a4+ 45. Kb2 Rh2 46. Ka3 Rxh4 47. Rxc2 Rg4 48. Rh2+ Kg8 49. Rb2 Rf4 50. Rb8+ Kh7 51. Rc8 Kh6 52. Rc7 Kg5 53. Ka2 Kg4 54. Rc2 Kh3 55. Rc3+ Kg2 56. Rc8 Rf3 57. Rg8 a3 58. Rxg7 Kh3 59. Rg8 Kg3 60. Re8 Kg2 61. Ra8 Rd3 62. Ra4 Rd1 63. Rf4 f5 64. Kxa3 Rb1 65. Ka2 Rg1 66. Rb4 Re1 67. Rb2+ Kh3 68. Rb3+ Kg4 69. Rb2 Kg3 70. Rb6 g5 71. Rb8 g4 72. Rf8 f4 73. Kb3 f3 74. Kc3 f2 75. Kb3 f1=Q 76. Rxf1 Rxf1 77. Kc4 Kg2 78. Kd3 g3 79. Ke4 Kh3 80. Kd5 g2 81. Kd6 g1=Q 82. Ke7 Qf2 83. Kd7 Rd1+ 84. Ke8 Rb1 85. Ke7 Qf3 86. Kd7 Re1 87. Kc8 Kh4 88. Kb8 Kg3 89. Kc7 Rd1 90. Kb8 Rd7 91. Kc8 Qb7# 0-1
+
+[Event "Shatranj test match"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "4"]
+[White "shatranj-linear"]
+[Black "shatranj"]
+[Result "0-1"]
+[TimeControl "depth 4"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Bxc6 dxc6 5. Nxe5 Qg5 6. d4 Qxg2 7. Qf3 Qxf3 8. Nxf3 c5 9. O-O cxd4 10. Nxd4 Nf6 11. Nc3 Bh3 12. Re1 O-O-O 13. Be3 Ng4 14. Nf5 g6 15. Ng3 Nxe3 16. fxe3 Bd7 17. a4 Bc5 18. Rad1 Bg4 19. Rd5 Rxd5 20. Nxd5 Bd7 21. b4 Bd6 22. a5 Bb5 23. c3 Be5 24. Ne2 Rd8 25. Nef4 g5 26. Nh3 h6 27. Nf2 Kd7 28. h3 Bd6 29. Rd1 Ke6 30. Kh1 Bc6 31. Ng4 h5 32. Ngf6 Be5 33. Rf1 Bxf6 34. Rxf6+ Ke5 35. Rxf7 Kxe4 36. c4 Bxd5 37. Re7+ Kd3+ 38. cxd5 Rxd5 39. Rxc7 Rb5 40. Rh7 g4 41. Rd7+ Kc3 42. hxg4 hxg4 43. Rd4 Rxb4 44. Rxb4 Kxb4 45. Kh2 Kxa5 46. Kg3 Kb4 47. Kxg4 Kc3 48. Kf5 b5 49. e4 b4 50. e5 b3 51. e6 b2 52. Kf6 b1=Q 53. Kg7 Qe4 54. Kf6 Qh4+ 55. Kf5 Kb3 56. Kg6 Qe7 57. Kf5 Qe8 58. Ke5 Qd8 59. Ke4 Qg5 60. Kd4 Qf5 61. e7 Qd7+ 62. Kc5 Qc7+ 63. Kd5 Qxe7 64. Kc6 Qa7 65. Kd5 Ka4 66. Kc6 a5 67. Kd6 Qf7 68. Ke5 Qd7 69. Kf4 Qg7 70. Kf5 Qe7 71. Kg6 Qd7 72. Kh6 Qd2+ 73. Kh5 Kb3 74. Kg4 Ka3 75. Kf5 Ka2 76. Kf6 a4 77. Kf7 Kb3 78. Kg6 a3 79. Kf6 a2 80. Ke6 Qe3+ 81. Kf7 Kb2 82. Kg8 Qe7 83. Kh8 a1=Q 84. Kg8 Qa8# 0-1
+
+[Event "Shatranj test match"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "5"]
+[White "shatranj"]
+[Black "shatranj-linear"]
+[Result "1-0"]
+[TimeControl "depth 4"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 e5 6. Nf3 Be6 7. Bb5+ Nc6 8. Ng5 d5 9. exd5 Bxd5 10. O-O a6 11. Ba4 Bc4 12. Qf3 Bxf1 13. Bxc6+ bxc6 14. Qxc6+ Nd7 15. Qd5 Bc4 16. Qxc4 Qe7 17. Nd5 Qc5 18. Nc7+ Kd8 19. Nce6+ fxe6 20. Nxe6+ Kc8 21. Nxc5 Bxc5 22. Be3 Re8 23. Bxc5 Nxc5 24. Qxc5+ Kb7 25. Qb4+ Ka7 26. Qg4 Re7 27. h4 Rd8 28. h5 Kb8 29. a3 Rd4 30. Qg5 Rdd7 31. c4 h6 32. Qg4 Rd2 33. b4 Rd4 34. Qe2 Re8 35. c5 Re6 36. Rd1 Rxd1+ 37. Qxd1 Kc7 38. Qd5 Re8 39. Qf7+ Kd8 40. c6 Re7 41. Qf8+ Kc7 42. Qxe7+ Kxc6 43. Qxe5 Kb6 44. Qxg7 Kb5 45. Qb7+ Kc4 46. Qxa6+ Kb3 47. Qd3+ Kb2 48. b5 Kc1 49. Qc3+ Kd1 50. a4 Ke2 51. a5 Kd1 52. a6 Ke2 53. g3 Kd1 54. Kg2 Ke2 55. Qb3 Ke1 56. Qa4 Kd2 57. a7 Kd3 58. a8=Q Kd2 59. Q8e4 Kc3 60. Qed4# 1-0
+
+[Event "Shatranj test match"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "6"]
+[White "shatranj-linear"]
+[Black "shatranj"]
+[Result "1/2-1/2"]
+[TimeControl "depth 4"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Bg5 e5 7. Nf3 h6 8. Bxf6 gxf6 9. Qd5 Nc6 10. O-O-O Be6 11. Qd2 h5 12. Kb1 Bh6 13. Qxd6 Qxd6 14. Rxd6 Kf8 15. Nd5 Rd8 16. Rxd8+ Nxd8 17. Nxf6 Bg7 18. Nd5 f5 19. Bd3 fxe4 20. Bxe4 h4 21. Rd1 h3 22. Nc7 Ke7 23. gxh3 Bf6 24. a4 Bc4 25. b3 Be2 26. Re1 Bxf3 27. Nd5+ Kf7 28. Bxf3 Rxh3 29. Bg2 Rxh2 30. Nxf6 Kxf6 31. Rg1 a5 32. c4 Ne6 33. Bxb7 Rxf2 34. Rg8 Ke7 35. Bd5 Nd4 36. c5 e4 37. Rg4 Re2 38. Rxe4+ Rxe4 39. Bxe4 Nxb3 40. Bh7 Nxc5 41. Bc2 Ke6 42. Ka1 Kd5 43. Kb1 Na6 44. Bd3 Nb4 45. Be2 Ke4 46. Bc4 Nd3 47. Kc2 Nf4 48. Kb1 Kf3 49. Bb3 Ke3 50. Bc4 Ke4 51. Bb3 Nd3 52. Bc4 Nc5 53. Be2 Nxa4 54. Kc2 Nc5 55. Bc4 a4 56. Kb2 Kd4 57. Bb5 Kd5 58. Bxa4 Ke5 59. Bb5 Ke4 60. Kb1 Kf5 61. Bf1 Ke4 62. Bb5 Kf4 63. Ba6 Kg3 64. Bc4 Kf3 65. Bb5 Ke4 66. Bc4 Ke5 67. Ka1 Kf5 68. Kb1 Ke5 69. Ka1 Kd4 70. Kb1 1/2-1/2
+
+[Event "Shatranj test match"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "7"]
+[White "shatranj"]
+[Black "shatranj-linear"]
+[Result "1-0"]
+[TimeControl "depth 4"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Nf6 4. e5 Ne4 5. Nxe4 dxe4 6. Bf4 Nc6 7. c3 g5 8. Bg3 Be7 9. Ne2 O-O 10. Nc1 Qd5 11. Be2 Re8 12. a4 a5 13. Rb1 Rb8 14. Qc2 h6 15. f3 e3 16. b3 g4 17. Bc4 Qd7 18. fxg4 b6 19. Rb2 Ba3 20. Bd3 Bxb2 21. Qxb2 Bb7 22. Qe2 Rbd8 23. Qxe3 Qd5 24. Be4 Nxd4 25. Bxd5 Nc2+ 26. Ke2 Nxe3 27. Bxb7 Nd5 28. Kd3 Nf6+ 29. Kc2 Nxg4 30. Re1 c5 31. h3 h5 32. hxg4 hxg4 33. Re3 Rb8 34. Bc6 Rec8 35. Bd7 Rd8 36. Rd3 Rb7 37. Bb5 Rd5 38. c4 Rd4 39. Bc6 Rc7 40. Ba8 Re7 41. Rxd4 cxd4 42. Be4 Re8 43. Bd3 Kh8 44. Ne2 Rd8 45. Bh4 Rd7 46. Ng3 Kg7 47. Nh5+ Kh8 48. Nf6 Rd8 49. Nxg4 Rc8 50. Nf6 Rb8 51. Bg3 Rf8 52. Bf4 Rc8 53. Bh6 Rc5 54. Bd2 Rxe5 55. Bf4 Re1 56. Bh6 Rg1 57. g4 e5 58. g5 Rg2+ 59. Kc1 Rg1+ 60. Kb2 Rg2+ 61. Ka3 Rd2 62. g6 fxg6 63. Bxd2 Kg7 64. Ne4 Kg8 65. Bg5 Kf7 66. Ka2 Ke6 67. Nf6 Kf7 68. Nd5 Kf8 69. Bf6 e4 70. Bxe4 d3 71. Bxd3 Kf7 72. Kb2 Kf8 73. Bd8 Kg7 74. Bc2 Kh6 75. Bxb6 Kg7 76. c5 g5 77. Bxa5 Kf7 78. Bd8 g4 79. b4 g3 80. Be4 Kg8 81. a5 Kh8 82. a6 g2 83. Bxg2 Kg8 84. a7 Kh7 85. c6 Kg7 86. c7 Kg8 87. c8=Q Kg7 88. Qd7+ Kh6 89. Be4 Kh5 90. Qh3# 1-0
+
+[Event "Shatranj test match"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "8"]
+[White "shatranj-linear"]
+[Black "shatranj"]
+[Result "0-1"]
+[TimeControl "depth 4"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Nf6 4. e5 Nfd7 5. Nf3 Be7 6. Bf4 O-O 7. Bd3 c5 8. O-O Nc6 9. dxc5 Nxc5 10. Rc1 Qb6 11. b3 Rd8 12. Na4 Nxa4 13. bxa4 a6 14. c3 Bd7 15. Qc2 g6 16. Rcd1 Rac8 17. Rfe1 d4 18. Qd2 dxc3 19. Qxc3 Bc5 20. Be3 Bxe3 21. Rxe3 Be8 22. Qb3 Qxb3 23. axb3 Nb4 24. Be2 Rxd1+ 25. Bxd1 Rc1 26. Re1 Nd3 27. Rf1 Nf4 28. g3 Nd5 29. Be2 Rc2 30. Nd4 Rd2 31. Rd1 Ra2 32. Bc4 Nc3 33. Re1 Rd2 34. Nf3 Rd8 35. a5 Bb5 36. h4 Bxc4 37. bxc4 Rc8 38. Nd2 h6 39. Re3 Na4 40. Rd3 Kf8 41. Rd7 g5 42. Rxb7 gxh4 43. gxh4 Nc5 44. Ra7 h5 45. Nf3 Ne4 46. Ng5 Nxg5 47. hxg5 Rxc4 48. f3 Rc1+ 49. Kg2 Rc2+ 50. Kg3 Rc5 51. f4 Rxa5 52. Kh4 Ra2 53. Kxh5 a5 54. Rc7 Rh2+ 55. Kg4 Ra2 56. Rb7 Ra4 57. Rb5 Kg7 58. Rb8 Rb4 59. Re8 Rb5 60. Ra8 Rd5 61. Rc8 Rb5 62. Re8 Rd5 63. Ra8 Rb5 64. Ra6 Rd5 65. Rb6 Rc5 66. Rb8 a4 67. Re8 Ra5 68. g6 a3 69. Kg5 a2 70. gxf7 Kxf7 71. Rb8 a1=Q 72. Rb7+ Ke8 73. Kf6 Qc1 74. Rb4 Qc7 75. Rd4 Qe7+ 76. Kg6 Qf7+ 77. Kh6 Qf5 78. Rc4 Qf8+ 79. Kg6 Qf7+ 80. Kh6 Qd7 81. Rb4 Qd2 82. Rb8+ Kd7 83. Rf8 Rxe5 84. Rf6 Rf5 85. Rxf5 exf5 86. Kg5 Ke6 87. Kh6 Qxf4+ 88. Kg6 Qg4+ 89. Kh7 Kf6 90. Kh6 Qg6# 0-1
+
+[Event "Shatranj test match"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "9"]
+[White "shatranj"]
+[Black "shatranj-linear"]
+[Result "1-0"]
+[TimeControl "depth 4"]
+
+1. e4 c6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Bf5 5. Ng3 Nf6 6. Nxf5 Qa5+ 7. c3 Qxf5 8. Bd3 Qe6+ 9. Kf1 Nbd7 10. Bf4 O-O-O 11. Nf3 Nd5 12. Bg3 h5 13. h3 a5 14. Rc1 N5f6 15. b3 Ne4 16. Bf4 Qf5 17. Be3 e6 18. Ke2 Be7 19. Qe1 Rhe8 20. Nd2 Ndf6 21. f3 Qg6 22. Nxe4 Nxe4 23. fxe4 Ba3 24. Qf2 Bxc1 25. Rxc1 h4 26. Rd1 b5 27. Kf1 Qg3 28. Qxg3 hxg3 29. Bg5 Rd7 30. Bf4 b4 31. cxb4 axb4 32. Bxg3 Rdd8 33. Ke2 Kb7 34. Ke3 Ka8 35. Be2 f5 36. Kf3 g6 37. e5 g5 38. Bf2 Rd7 39. Rc1 Ra7 40. Rc2 Ra3 41. d5 cxd5 42. Bd4 Rg8 43. g4 Re8 44. gxf5 exf5 45. Bb5 Rh8 46. Bf1 Rh4 47. Ke3 f4+ 48. Kf3 Kb7 49. Bg2 Ka8 50. Bf2 Rh8 51. Bc5 Rc8 52. Kg4 f3 53. Bxf3 Re8 54. Bxd5+ Kb8 55. Bxb4 Ra6 56. Bd6+ Rxd6 57. exd6 Re5 58. Rc5 Re8 59. Rb5+ Kc8 60. Bc6 Rd8 61. a4 Rxd6 62. Be8 Rd2 63. Bh5 Rg2+ 64. Kf5 Rg1 65. Bg4 Kc7 66. Kf6 Rb1 67. Ke5 Rh1 68. Rb7+ Kxb7 69. Bf3+ Kc8 70. Bxh1 Kc7 71. Kf6 Kc8 72. Kxg5 Kc7 73. h4 Kc8 74. Kf6 Kc7 75. Ke5 Kc8 76. h5 Kc7 77. b4 Kc8 78. b5 Kc7 79. Ba8 Kb6 80. Ke6 Ka5 81. Kd5 Kxa4 82. Kc5 Kb3 83. b6 Kc2 84. b7 Kd3 85. b8=Q Ke2 86. Qb5+ Ke1 87. Qd3 Kf2 88. Kc4 Ke1 89. Kd4 Kf2 90. Qf3+ Ke1 91. Bd5 Kd2 92. Qc3+ Ke2 93. Qd3+ Kf2 94. Qf3+ Ke1 95. Be6 Kd2 96. Qc3+ Ke2 97. Bh3 Kf2 98. Qe3# 1-0
+
+[Event "Shatranj test match"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "10"]
+[White "shatranj-linear"]
+[Black "shatranj"]
+[Result "1-0"]
+[TimeControl "depth 4"]
+
+1. e4 c6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Bf5 5. Ng3 Bg6 6. Nf3 e6 7. Bc4 Bd6 8. O-O Nd7 9. Be3 a6 10. Rc1 Ne7 11. Qd2 b5 12. Bb3 O-O 13. c4 bxc4 14. Bxc4 Nd5 15. Bg5 f6 16. Be3 a5 17. a3 Qe7 18. Rfe1 N7b6 19. Bxd5 Nxd5 20. Rxc6 Nxe3 21. Qxe3 Rfe8 22. Ne4 Rad8 23. Nxd6 Rxd6 24. Rc5 Qb7 25. Qc3 Be4 26. Rxa5 Rc8 27. Rc5 Rcd8 28. Rc7 Qd5 29. Qe3 Bxf3 30. gxf3 h6 31. Rd1 f5 32. f4 g6 33. Qg3 g5 34. fxg5 f4 35. Qxf4 Rf8 36. Rg7+ Kxg7 37. gxh6+ Kg8 38. h7+ Kxh7 39. Qxf8 e5 40. Qe7+ Kh8 41. Qe8+ Kg7 42. Rd3 Rg6+ 43. Rg3 Rxg3+ 44. hxg3 exd4 45. a4 d3 46. Qe7+ Kg6 47. Qf8 d2 48. Qe8+ Kh6 49. Qe3+ Kh5 50. Qe2+ Kh6 51. Qd1 Qd4 52. a5 Qxb2 53. Kf1 Qb5+ 54. Kg2 Qd5+ 55. Kg1 Qd4 56. a6 Qc3 57. a7 Qc1 58. a8=Q Qxd1+ 59. Kg2 Qc2 60. Qh8+ Kg5 61. Qg7+ Kh5 62. g4+ Kh4 63. Qh6+ Kxg4 64. f3+ Kf5 65. Qh7+ Ke5 66. Qxc2 d1=Q 67. Qxd1 Kf6 68. Qd6+ Kg7 69. Kg1 Kg8 70. Qf6 Kh7 71. f4 Kg8 72. f5 Kh7 73. Qg6+ Kh8 74. Qh6+ Kg8 75. f6 Kf7 76. Qg7+ Ke6 77. f7 Kd5 78. f8=Q Kc6 79. Qf5 Kb6 80. Qd5 Ka6 81. Qgb7# 1-0
+
+[Event "Shatranj test match"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "11"]
+[White "shatranj"]
+[Black "shatranj-linear"]
+[Result "1/2-1/2"]
+[TimeControl "depth 4"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Nf3 Bb4 5. e3 O-O 6. cxd5 Nxd5 7. Bd2 Nc6 8. Nxd5 Qxd5 9. Bxb4 Nxb4 10. a3 Nc6 11. Rc1 Qa5+ 12. Nd2 e5 13. Rc5 Qb6 14. Nc4 Qa6 15. Nxe5 Qb6 16. Nc4 Qa6 17. d5 Rd8 18. Qf3 Ne7 19. Rxc7 Bd7 20. d6 Ng6 21. Bd3 Nh4 22. Qg3 Nf5 23. Bxf5 Bxf5 24. f4 Be6 25. b3 b5 26. f5 Bxf5 27. O-O Be6 28. Ne5 Rxd6 29. Nxf7 Rd7 30. Rxd7 Bxd7 31. Ne5 Be6 32. Rf6 Re8 33. a4 bxa4 34. bxa4 Qxa4 35. Rf4 Qb5 36. Qg5 Qe2 37. Rf2 Qe1+ 38. Rf1 Qc3 39. Qf4 Bd5 40. Qd4 Qxd4 41. exd4 Be6 42. Ra1 Re7 43. Ra5 h5 44. Ng6 Rd7 45. d5 Bf7 46. Nf4 a6 47. Rxa6 Bxd5 48. Ra5 Be4 49. Nxh5 Rd1+ 50. Kf2 Rb1 51. Rg5 Rb2+ 52. Ke3 Bxg2 53. Nxg7 Kh8 54. Ne6 Bb7 55. h4 Rb4 56. Rh5+ Kg8 57. Nd4 Kg7 58. Rg5+ Kh7 59. Re5 Kg7 60. h5 Kh7 61. Nf5 Rb1 62. Re7+ Kg8 63. Rg7+ Kh8 64. Rf7 Kg8 65. Rd7 Kh8 66. Rd6 Rb3+ 67. Ke2 Be4 68. Nd4 Rb1 69. Rd8+ Kh7 70. Kd2 Kh6 71. Rh8+ Kg5 72. h6 Kg4 73. Re8 Kf4 74. Ne2+ Kg5 75. Rxe4 Kxh6 76. Re6+ Kg5 77. Nd4 Kg4 78. Kc2 Ra1 79. Kc3 Rb1 80. Re4+ Kh3 81. Kc2 Rb4 82. Kd3 Rb1 83. Kc4 Rh1 84. Rf4 Re1 85. Kb4 Rd1 86. Ka5 Kg3 87. Ne2+ Kg2 88. Kb5 Re1 89. Nd4 Rb1+ 90. Ka5 Rd1 91. Kb6 Rf1 92. Rg4+ Kf2 93. Kc6 Rc1+ 94. Kd5 Rg1 95. Rf4+ Kg2 96. Rf8 Rb1 97. Rf6 Kh3 98. Re6 Kg2 99. Re7 Rf1 100. Re2+ Kh3 101. Re8 Rd1 102. Rg8 Kh4 103. Rg7 Kh3 104. Re7 Kg3 105. Re2 Kg4 106. Re4+ Kg3 107. Re5 Kg4 108. Re6 Kg3 109. Re7 Kg2 110. Re2+ Kg3 111. Ke5 Kh3 112. Nf5 Rb1 113. Re4 Kh2 114. Kf6 Kh3 115. Kf7 Rf1 116. Ke6 Rb1 117. Kf6 Rb6+ 118. Ke7 Rb1 119. Kd8 Rf1 120. Re3+ Kh2 121. Ng3 Rg1 122. Ne2 Rf1 123. Kc7 Rf7+ 124. Kc6 Rf6+ 125. Kc7 1/2-1/2
+
+[Event "Shatranj test match"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "12"]
+[White "shatranj-linear"]
+[Black "shatranj"]
+[Result "1-0"]
+[TimeControl "depth 4"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. cxd5 exd5 5. Nf3 c5 6. Be3 cxd4 7. Bxd4 Nc6 8. Bxf6 Qxf6 9. Nxd5 Bb4+ 10. Nxb4 Nxb4 11. Qa4+ Nc6 12. O-O-O O-O 13. e3 Rd8 14. Rxd8+ Qxd8 15. Bc4 Qc7 16. Ng5 Bf5 17. Nxf7 Na5 18. Nh6+ Kh8 19. Nxf5 Nxc4 20. Kb1 b5 21. Qc2 Rf8 22. Nd4 Qf7 23. Nxb5 Rb8 24. Rc1 Na5 25. Nd6 Qe6 26. Qc7 Rf8 27. b4 Nb3 28. Rc2 Qd5 29. axb3 Qxb3+ 30. Kc1 Qxb4 31. Rd2 Qa3+ 32. Kc2 Qa4+ 33. Kd3 Qa6+ 34. Kd4 Qa1+ 35. Kd5 Qf1 36. f4 Qg1 37. Qe7 Ra8 38. Ne8 Rd8+ 39. Qxd8 g5 40. Qf6+ Kg8 41. Qg7# 1-0
+
+[Event "Shatranj test match"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "14"]
+[White "shatranj-linear"]
+[Black "shatranj"]
+[Result "0-1"]
+[TimeControl "depth 4"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. Nf3 c5 6. dxc5 Qa5 7. Bd3 O-O 8. cxd6 exd6 9. Bf4 Nh5 10. Bxd6 Bxc3+ 11. bxc3 Qxc3+ 12. Ke2 Bg4 13. Rc1 Qf6 14. Bxf8 Bxf3+ 15. gxf3 Nf4+ 16. Ke3 Kxf8 17. Rb1 Nc6 18. Rxb7 Rd8 19. Bc2 Rxd1 20. Rxd1 Ng2+ 21. Ke2 Qc3 22. Bd3 Nd4+ 23. Kf1 Nf4 24. Bb1 Qxc4+ 25. Kg1 Qc5 26. Rb8+ Kg7 27. Rf1 Qg5+ 28. Kh1 Qg2# 0-1
+
+[Event "Shatranj test match"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "13"]
+[White "shatranj"]
+[Black "shatranj-linear"]
+[Result "1-0"]
+[TimeControl "depth 4"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. Nf3 O-O 6. Bg5 Nc6 7. d5 Ne5 8. Nxe5 dxe5 9. h3 h6 10. Be3 e6 11. Qc1 exd5 12. cxd5 c6 13. dxc6 bxc6 14. Be2 Be6 15. O-O Rb8 16. Rd1 Qc7 17. b3 Rbd8 18. Rxd8 Rxd8 19. Qe1 a5 20. Rd1 Rxd1 21. Bxd1 h5 22. f3 Bc8 23. Na4 Nd7 24. Be2 Bb7 25. Bd2 Nf6 26. Bxa5 Qe7 27. Bd1 Kh8 28. Bb4 Qc7 29. Qd2 h4 30. Bd6 Qc8 31. b4 Ne8 32. Nb6 Qd8 33. Nc4 Nxd6 34. Qxd6 Qxd6 35. Nxd6 Ba6 36. Nxf7+ Kh7 37. Kh2 Bf6 38. Nd6 Be7 39. b5 cxb5 40. Ne8 Bb7 41. Nc7 b4 42. Nd5 Bc5 43. Nf6+ Kh8 44. Nd7 Bd4 45. Nf8 Kg7 46. Ne6+ Kh8 47. Bb3 Be3 48. Bd5 Ba6 49. Nd8 Bd4 50. Nc6 Bc3 51. Ne7 Kg7 52. Bb3 Bb7 53. Bc4 Bd4 54. Kh1 Bc5 55. Bd5 Bxd5 56. Nxd5 Kg8 57. Nf6+ Kf7 58. Ng4 Bd4 59. Nh6+ Kf8 60. Ng4 Kg7 61. Kh2 Kf7 62. g3 hxg3+ 63. Kxg3 Kg7 64. Kh4 Bc3 65. Ne3 Bd2 66. Nc4 Bf4 67. Kg4 Kh8 68. h4 Kg8 69. h5 Kh7 70. hxg6+ Kxg6 71. Nb6 Be3 72. Nd5 Bc5 73. Nc7 Bd6 74. Na6 Be7 75. Nb8 Bc5 76. Nd7 Bd4 77. f4 exf4 78. Kxf4 Bg7 79. e5 Bh6+ 80. Ke4 Kg5 81. e6 Kg6 82. Kd5 Bg7 83. Ne5+ Kf6 84. Nc6 Bf8 85. Nd4 Be7 86. Nc2 Kf5 87. Ne3+ Kf4 88. Nc4 Kg3 89. Ne5 Bf6 90. Nc6 Kg2 91. e7 Bxe7 92. Nxe7 Kh3 93. Nc6 Kh2 94. Nxb4 Kh3 95. Nc6 Kh2 96. a4 Kh3 97. a5 Kh2 98. Kd6 Kh3 99. Nd4 Kg3 100. Kc6 Kh3 101. Kb6 Kg3 102. a6 Kh4 103. a7 Kg4 104. a8=Q Kf4 105. Qa3 Ke5 106. Nc6+ Kf4 107. Nd8 Ke5 108. Qe7+ Kd5 109. Qf7+ Kd4 110. Kc6 Kd3 111. Qd7+ Ke4 112. Qd6 Ke3 113. Kd5 Ke2 114. Qh6 Kd1 115. Qc6 Kd2 116. Qc8 Kd1 117. Qc7 Ke2 118. Qe7+ Kd3 119. Qe6 Kd2 120. Kc6 Kc2 121. Qd6 Kc1 122. Qd7 Kb2 123. Kc5 Kc3 124. Qd1 Kb2 125. Qd2+ Ka3 126. Qb4+ Ka2 127. Kd5 Ka1 128. Ke6 Ka2 129. Kf5 Ka1 130. Kf4 Ka2 131. Kg4 Ka1 132. Kg5 Ka2 133. Kf4 Ka1 134. Qd2 Kb1 135. Kg4 Ka1 136. Qb4 Ka2 137. Nc6 Ka1 138. Ne7 Ka2 139. Kh4 Ka1 140. Nd5 Ka2 141. Nc3+ Ka1 142. Qa3# 1-0
+
+[Event "Shatranj test match"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "15"]
+[White "shatranj"]
+[Black "shatranj-linear"]
+[Result "0-1"]
+[TimeControl "depth 4"]
+
+1. c4 e5 2. Nc3 Nf6 3. Nf3 Nc6 4. e3 Bc5 5. d4 exd4 6. exd4 Bb6 7. c5 Ba5 8. Bg5 O-O 9. Be2 d5 10. O-O Bg4 11. h3 Bf5 12. Ne5 h6 13. Bxf6 gxf6 14. Nxc6 bxc6 15. Na4 Qd7 16. Bf3 Rad8 17. a3 Be4 18. b4 Bb6 19. cxb6 axb6 20. Nc3 f5 21. Re1 Rfe8 22. Bxe4 dxe4 23. Ne2 e3 24. fxe3 Rxe3 25. b5 cxb5 26. Ra2 c5 27. d5 Qxd5 28. Qxd5 Rxd5 29. Kf2 Rdd3 30. Rb2 Rb3 31. Reb1 c4 32. Rxb3 Rxb3 33. Rxb3 cxb3 34. Kf3 b2 35. Nc3 Kg7 36. Kf4 Kg6 37. Ke5 Kg5 38. g3 h5 39. Kd4 h4 40. gxh4+ Kxh4 41. Ke5 f4 42. Kxf4 Kxh3 43. Ke5 Kg3 44. Kd4 Kh2 45. Ke4 Kg2 46. Kd5 f5 47. Kc6 f4 48. Kxb5 f3 49. Nb1 f2 50. Nd2 f1=Q+ 51. Nxf1 b1=Q+ 52. Ka6 Kxf1 53. Kb7 Kg2 54. Kc7 Qb3 55. Kd8 Qf3 56. Kc7 b5 57. Kb8 Kg3 58. Ka7 Qd3 59. Ka6 b4+ 60. Ka7 bxa3 61. Kb7 a2 62. Kc8 a1=Q 63. Kb7 Qab1+ 64. Kc7 Qbb5 65. Kc8 Qdd7# 0-1
+
+[Event "Shatranj test match"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "17"]
+[White "shatranj"]
+[Black "shatranj-linear"]
+[Result "1-0"]
+[TimeControl "depth 4"]
+
+1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 dxc4 5. e4 Be6 6. Ng5 Qd7 7. Be2 h6 8. Nxe6 Qxe6 9. e5 Nd5 10. O-O Nxc3 11. bxc3 Nd7 12. Rb1 O-O-O 13. Bg4 f5 14. exf6 Qxf6 15. Ba3 e5 16. dxe5 Qxe5 17. Re1 Qd5 18. Be7 Qxd1 19. Rbxd1 h5 20. Bxd8 hxg4 21. Re8 Be7 22. Rxh8 Bxd8 23. Rd4 g6 24. Re8 a6 25. Rxg4 Nf6 26. Rxd8+ Kxd8 27. Rxg6 Ne4 28. Rg7 Kc8 29. Rg4 Nxc3 30. Rxc4 Nxa2 31. g3 Kc7 32. Rc2 Nb4 33. Rb2 c5 34. h4 Nd3 35. Rd2 c4 36. h5 Ne5 37. Rd5 Nf3+ 38. Kg2 Ne1+ 39. Kf1 Kc6 40. Rd8 Kc7 41. Rd4 Nd3 42. Rxc4+ Kb8 43. Rg4 b5 44. Rg8+ Kb7 45. Rg6 b4 46. h6 b3 47. Rg7+ Kb6 48. Rg8 b2 49. Rb8+ Kc5 50. Rxb2 Ne5 51. h7 Ng6 52. Rb8 Kd4 53. Rg8 Ke5 54. Rxg6 Kf5 55. Rxa6 Ke4 56. h8=Q Kd3 57. Rc6 Ke4 58. Qf6 Kd3 59. Qh4 Kd2 60. Qd8# 1-0
+
+[Event "Shatranj test match"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "16"]
+[White "shatranj-linear"]
+[Black "shatranj"]
+[Result "1-0"]
+[TimeControl "depth 4"]
+
+1. c4 e5 2. Nc3 Nf6 3. Nf3 Nc6 4. d4 exd4 5. Nxd4 Bc5 6. Be3 Bb4 7. Qc2 d5 8. O-O-O Bxc3 9. bxc3 Nxd4 10. cxd4 c6 11. a4 dxc4 12. Qxc4 Nd5 13. Qb3 O-O 14. h4 Nxe3 15. Qxe3 Re8 16. Qg5 h6 17. Qh5 Re4 18. e3 Bg4 19. Qc5 Bxd1 20. Kxd1 Qd7 21. Bd3 b6 22. Qc2 Ree8 23. Be4 Qd6 24. Bxc6 Rac8 25. d5 Re5 26. e4 Re7 27. Re1 Qb4 28. Qd3 Rd8 29. g3 Rc7 30. Qc2 Rd6 31. Ke2 Re7 32. Kf1 Rf6 33. h5 Kh8 34. Bb5 Qc5 35. Qxc5 bxc5 36. Kg1 Re5 37. f4 Rxh5 38. Re3 g5 39. f5 g4 40. a5 Rg5 41. Rc3 Rh5 42. Rxc5 Rg5 43. a6 Kg7 44. Rc7 Rb6 45. Rb7 Rf6 46. Rxa7 Rb6 47. Rb7 Rd6 48. Rb8 Rxa6 49. Bxa6 h5 50. Bc4 h4 51. gxh4 Rh5 52. d6 Rh8 53. f6+ Kxf6 54. Rxh8 Kg7 55. d7 Kxh8 56. d8=Q+ Kg7 57. Qg5+ Kf8 58. Qf6 Ke8 59. Bxf7+ Kd7 60. Be6+ Kc7 61. Bxg4 Kb7 62. Be6 Ka6 63. h5 Kb6 64. h6 Kc7 65. h7 Kb6 66. h8=Q Ka5 67. Qb2 Ka6 68. Qa8# 1-0
+
+[Event "Shatranj test match"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "19"]
+[White "shatranj"]
+[Black "shatranj-linear"]
+[Result "0-1"]
+[TimeControl "depth 4"]
+
+1. e4 d5 2. exd5 Qxd5 3. Nc3 Qa5 4. d4 Nf6 5. Nf3 Nd5 6. Bd2 Nc6 7. Bc4 Nxc3 8. Bxc3 Qa4 9. b3 Qa3 10. d5 Na5 11. Bb5+ c6 12. dxc6 bxc6 13. Qd5 Bd7 14. Bxc6 Bxc6 15. Qxa5 Qxa5 16. Bxa5 e6 17. O-O Bc5 18. Rfd1 O-O 19. Ne5 Rac8 20. Nxc6 Rxc6 21. b4 Be7 22. a3 Rxc2 23. Rac1 Rfc8 24. Rxc2 Rxc2 25. Bd8 Bf8 26. h3 Ra2 27. Ba5 Rxa3 28. Rb1 Be7 29. Bc7 Ra2 30. Bg3 h5 31. Kf1 h4 32. Bh2 Bf6 33. Rb3 Bd4 34. Rf3 e5 35. b5 Rb2 36. Rf5 g6 37. Rg5 e4 38. Be5 Rxb5 39. Bxd4 Rxg5 40. Bxa7 Rd5 41. Bb8 Rd1+ 42. Ke2 Rg1 43. Be5 Rxg2 44. Ke3 f5 45. Bb8 Rg1 46. Bc7 Rh1 47. Kf4 Rxh3 48. Bb6 Rb3 49. Ba7 h3 50. Kg5 h2 51. Kxg6 h1=Q 52. Kg5 Qf3 53. Kf6 Qc3+ 54. Kxf5 Qa5+ 55. Kxe4 Qxa7 56. Kd5 Qxf2 57. Kc6 Qf3+ 58. Kd6 Kh8 59. Kc5 Rb1 60. Kc4 Kg8 61. Kc5 Kh7 62. Kd6 Kh8 63. Kc5 Qd3 64. Kc6 Kg8 65. Kc7 Kh7 66. Kc8 Rc1+ 67. Kb7 Qb5+ 68. Ka7 Ra1# 0-1
+
+[Event "Shatranj test match"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "18"]
+[White "shatranj-linear"]
+[Black "shatranj"]
+[Result "1/2-1/2"]
+[TimeControl "depth 4"]
+
+1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Qb3 dxc4 5. Qxc4 Bf5 6. Nc3 e6 7. Be3 b5 8. Qb3 b4 9. Na4 Be7 10. Ne5 O-O 11. Nc5 Nd5 12. O-O-O Nxe3 13. Qxe3 Bg5 14. f4 Be7 15. a3 bxa3 16. bxa3 Bxc5 17. dxc5 Qc7 18. g4 Bg6 19. Bg2 Rd8 20. Rxd8+ Qxd8 21. g5 Bf5 22. Re1 Qa5 23. Rd1 Na6 24. Nxc6 Qc7 25. Rd6 Rc8 26. Qe5 Qb7 27. e4 Bg4 28. Na5 Qb5 29. c6 Qxe5 30. fxe5 Be2 31. Rd7 Nb8 32. Rxa7 Nxc6 33. Nxc6 Bb5 34. h4 Rxc6+ 35. Kb2 Rc8 36. h5 Rd8 37. Rc7 Be2 38. h6 gxh6 39. gxh6 Rb8+ 40. Ka1 Ba6 41. Rc6 Bd3 42. Rd6 Bb5 43. Bf3 Ba4 44. Rd4 Bb3 45. Rd7 Rc8 46. Bh5 Ra8 47. Bxf7+ Kf8 48. Kb2 Ba4 49. Rc7 Ra5 50. Bxe6 Rxe5 51. Bd5 Re7 52. Rc5 Re5 53. Rc4 Bb5 54. Rc8+ Re8 55. Rc3 Re5 56. Rg3 Ke7 57. Rb3 Be2 58. Kb1 Rh5 59. Rb6 Rh3 60. Kb2 Rg3 61. Rb7+ Kf6 62. Rxh7 Rh3 63. Rh8 Kg6 64. Rg8+ Kh7 65. Be6 Re3 66. Re8 Kxh6 67. Bb3 Kh7 68. Bc2 Kg6 69. a4 Kh6 70. a5 Rg3 71. e5 Bf1 72. e6 Kg7 73. Ra8 Re3 74. Ra7+ Kg8 75. Bb3 Kh8 76. e7 Re2+ 77. Bc2 Re6 78. Ra8+ Kg7 79. e8=Q Rxe8 80. Rxe8 Kf7 81. Rb8 Kg7 82. Rb7+ Kf6 83. Rb6+ Ke7 84. a6 Bxa6 85. Rxa6 Kf7 86. Rb6 Ke7 87. Rb8 Ke6 88. Rb5 Kf7 89. Kb1 Ke7 90. Rb8 Ke6 91. Bb3+ Kd7 92. Bc4 Ke7 93. Rh8 Kd6 94. Rh5 Ke7 95. Rh6 Kd7 96. Rf6 Kc7 97. Rf8 Kd7 98. Ra8 Kc7 99. Re8 Kd7 100. Bf7 Kc7 101. Be6 Kb6 102. Rc8 Kb5 103. Kb2 Kb6 104. Bc4 Kb7 105. Re8 Kb6 106. Kc3 Kc7 107. Kd4 Kb6 108. Kd5 Kb7 109. Kd6 Ka7 110. Ke6 Kb7 111. Kf7 Kc7 112. Kg7 Kd7 113. Rh8 Kd6 114. Rc8 Kd7 115. Rf8 Kd6 116. Rf5 Kd7 117. Bb3 Ke7 118. Rf8 Kd6 119. Re8 Kc5 120. Re4 Kb6 121. Re5 Kb7 122. Re8 Kc7 123. Be6 Kd6 124. Bf7 Kd7 125. Rh8 Kd6 126. Rb8 Ke5 127. Rb4 Kd6 128. Rb5 Kc6 129. Bc4 Kc7 130. Be6 Kd6 131. Bb3 Kd7 132. Rb8 Kc7 133. Re8 Kd6 134. Bd5 Kd7 1/2-1/2
+
+[Event "Shatranj test match"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "20"]
+[White "shatranj-linear"]
+[Black "shatranj"]
+[Result "1-0"]
+[TimeControl "depth 4"]
+
+1. e4 d5 2. exd5 Qxd5 3. Nc3 Qa5 4. Nf3 Nf6 5. Bd3 Qh5 6. Nb5 Na6 7. O-O c6 8. Nbd4 Nc5 9. Qe2 Nxd3 10. cxd3 e6 11. Qe5 Qg6 12. Qe2 Nd5 13. Ne5 Nf4 14. Qf3 Qf6 15. Re1 c5 16. Nb5 Rb8 17. Re4 Nd5 18. Qg3 a6 19. Ng4 Qd8 20. Qxb8 axb5 21. Qe5 h5 22. Ne3 Nf6 23. Rh4 Bd6 24. Qg5 Rg8 25. a4 bxa4 26. Raxa4 b6 27. Ra7 Bb8 28. Ra3 Bb7 29. Nc4 Qe7 30. Nxb6 Qc7 31. Rb3 Ba6 32. Qg3 Qd8 33. Qf3 Qc7 34. Qe3 Ba7 35. Ra4 Ng4 36. Qg3 Qb7 37. Qd6 Nf6 38. Ra5 h4 39. Nc8 Qxc8 40. Rxa6 Qa8 41. Rb5 h3 42. gxh3 Qf3 43. Rxa7 Qd1+ 44. Kg2 Qg4+ 45. hxg4 Nd7 46. Ra8+ Nb8 47. Raxb8# 1-0
+
+[Event "Shatranj test match"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "21"]
+[White "shatranj"]
+[Black "shatranj-linear"]
+[Result "0-1"]
+[TimeControl "depth 4"]
+
+1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. a3 Bxc3+ 5. bxc3 O-O 6. Rb1 Nc6 7. Nf3 d5 8. cxd5 Qxd5 9. c4 Qxc4 10. Qb3 Qxb3 11. Rxb3 a6 12. Rb1 Re8 13. Bf4 Nd5 14. Bd2 e5 15. dxe5 Nxe5 16. Rb3 Nc4 17. Rg1 Nxd2 18. Nxd2 Nf4 19. g3 Nd5 20. Bg2 c6 21. Ne4 b5 22. h3 Bxh3 23. Nd6 Re6 24. Bxd5 cxd5 25. Rh1 Bg4 26. f3 Bxf3 27. Rh2 Bg4 28. Rb4 h5 29. Nb7 Rae8 30. Kf1 Bxe2+ 31. Kg1 Bg4 32. Rd2 Re3 33. Nd6 Rxg3+ 34. Kh2 Rh3+ 35. Kg1 Ree3 36. a4 Re1+ 37. Kf2 Rhh1 38. axb5 axb5 39. Rxd5 Be2 40. Nf5 Rhf1+ 41. Kg3 Bc4 42. Rdxb5 Rg1+ 43. Kf2 Bxb5 44. Rxb5 Kh7 45. Nd4 g6 46. Nf3 Rgf1+ 47. Kg2 Rb1 48. Rc5 Kg7 49. Rc4 Rfd1 50. Kf2 Rd8 51. Nd4 Kg8 52. Kg3 g5 53. Kf3 Re1 54. Rb4 h4 55. Nf5 h3 56. Kg3 Rd3+ 57. Kf2 h2 58. Ne7+ Rxe7 59. Rb1 Rd2+ 60. Kf3 f5 61. Rb8+ Kg7 62. Rb1 Ree2 63. Rh1 Rf2+ 64. Kg3 Rg2+ 65. Kh3 Rg1 66. Rxg1 g4+ 67. Rxg4+ fxg4+ 68. Kg3 h1=Q 69. Kxg4 Qe4+ 70. Kh3 Qf3+ 71. Kh4 Rd4+ 72. Kg5 Qd5# 0-1
+
+[Event "Shatranj test match"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "22"]
+[White "shatranj-linear"]
+[Black "shatranj"]
+[Result "1-0"]
+[TimeControl "depth 4"]
+
+1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. a3 Bxc3+ 5. bxc3 b6 6. Nf3 Ne4 7. Qc2 Bb7 8. Bb2 c5 9. dxc5 bxc5 10. Rd1 Qc7 11. Nd2 f5 12. e3 Bc6 13. Nxe4 Bxe4 14. Qd2 Rg8 15. f3 Bb7 16. Bd3 Ba6 17. e4 Nc6 18. exf5 O-O-O 19. O-O Ne5 20. f4 Nxd3 21. Qxd3 Kb8 22. fxe6 dxe6 23. Qe4 Rxd1 24. Rxd1 Qb7 25. Qxe6 Rc8 26. Rd2 Qc6 27. Rd6 Qb7 28. Rxa6 Qxb2 29. Qd6+ Ka8 30. Qd5+ Kb8 31. Qf7 Qb1+ 32. Kf2 Qc2+ 33. Kg3 Rc7 34. Qe8+ Rc8 35. Qe5+ Ka8 36. Qxg7 Qd3+ 37. Kg4 Qe2+ 38. Kf5 Qc2+ 39. Kg5 Qxg2+ 40. Kf6 Rc6+ 41. Rxc6 Qxc6+ 42. Kf5 h6 43. Qf8+ Kb7 44. Qf7+ Kb8 45. h4 a5 46. h5 Qf3 47. Kg6 Qd3+ 48. Kxh6 Qd2 49. Qe8+ Kb7 50. Qb5+ Ka8 51. Qxa5+ Kb7 52. Qb5+ Ka8 53. Qc6+ Kb8 54. Qe8+ Kb7 55. Qf7+ Kc8 56. Qf8+ Kd7 57. Qf5+ Kd6 58. Qf6+ Kd7 59. Kg7 Qd1 60. h6 Qd3 61. h7 Qf1 62. h8=Q Qg2+ 63. Kf7 Qg6+ 64. Kxg6 Kc7 65. Qhd8+ Kb7 66. Qfb6# 1-0
+
+[Event "Shatranj test match"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "23"]
+[White "shatranj"]
+[Black "shatranj-linear"]
+[Result "0-1"]
+[TimeControl "depth 4"]
+
+1. d4 d5 2. Bf4 Nf6 3. e3 e6 4. Bd3 Nc6 5. a3 Bd6 6. Bg3 O-O 7. Nf3 Ne4 8. c4 Nxg3 9. hxg3 dxc4 10. Bxh7+ Kh8 11. Nbd2 c3 12. bxc3 Qe7 13. Rb1 Bxa3 14. Bd3+ Kg8 15. Qa4 Bd6 16. Bh7+ Kh8 17. Be4+ Kg8 18. Bxc6 bxc6 19. Qc2 g6 20. e4 Ba6 21. e5 Ba3 22. Ne4 Kg7 23. Ra1 Rh8 24. Rh4 Rxh4 25. gxh4 Re8 26. Nf6 Rb8 27. Qa4 Bb2 28. Qxa6 Bxc3+ 29. Kf1 Bxa1 30. Qxa1 Rb3 31. Kg1 c5 32. h5 gxh5 33. Nxh5+ Kg6 34. Qd1 c4 35. Nd2 Rb4 36. Nf6 Qd8 37. Qh5+ Kg7 38. Qg5+ Kf8 39. Nf3 Rb1+ 40. Kh2 c3 41. Qh6+ Ke7 42. Qh7 Ra1 43. Kg3 Qf8 44. Qd3 Qg7+ 45. Ng4 Rc1 46. Qe3 Rc2 47. Qe4 Qg6 48. Qxg6 fxg6 49. Kf4 Kf8 50. Kg5 Kg7 51. Ne1 Rd2 52. Nf3 c2 53. Nxd2 c1=Q 54. Ne3 Qxd2 55. g3 Qxf2 56. Kg4 Qxe3 57. d5 Qe4+ 58. Kh3 exd5 59. Kh2 Qxe5 60. Kg2 Qe3 61. Kh3 Qf3 62. Kh2 Kg8 63. Kh3 a5 64. Kh2 a4 65. Kh3 a3 66. Kh2 a2 67. Kh3 a1=Q 68. Kh2 Qfh1# 0-1
+
+[Event "Shatranj test match"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "24"]
+[White "shatranj-linear"]
+[Black "shatranj"]
+[Result "1-0"]
+[TimeControl "depth 4"]
+
+1. d4 d5 2. Bf4 Nf6 3. e3 e6 4. Nc3 c5 5. Nf3 cxd4 6. Bb5+ Nc6 7. Nxd4 Bd7 8. O-O Nxd4 9. Qxd4 h5 10. Rad1 Qb6 11. Bxd7+ Nxd7 12. e4 Qxd4 13. Rxd4 Bc5 14. Rdd1 d4 15. Nb5 O-O 16. Nxd4 Rac8 17. Nb3 Rfd8 18. Bg5 f6 19. Bf4 Bb6 20. c3 Nc5 21. Nxc5 Rxc5 22. Rxd8+ Bxd8 23. Rd1 Bb6 24. Rd7 g5 25. Bd6 Rc8 26. Rxb7 Rd8 27. Rb8 Rxb8 28. Bxb8 g4 29. Bd6 f5 30. e5 Kg7 31. g3 Kf7 32. a4 Ba5 33. b4 Bb6 34. a5 Bd8 35. a6 Bb6 36. b5 Ba5 37. c4 Bc3 38. c5 Bd4 39. c6 Ke8 40. c7 Kd7 41. h3 gxh3 42. Kh2 Bxf2 43. Kxh3 Bd4 44. Kh4 Bb6 45. Kxh5 Bxc7 46. Bxc7 Kxc7 47. Kg6 Kb6 48. Kf7 Kc5 49. Kxe6 Kxb5 50. Kxf5 Kc6 51. e6 Kc7 52. Kf6 Kd8 53. Kf7 Kc7 54. e7 Kb6 55. e8=Q Kxa6 56. Kg7 Ka5 57. Qf7 Ka4 58. Qxa7+ Kb3 59. Qf7+ Kb2 60. Qg6 Kc1 61. Qf6 Kd1 62. Kf7 Ke2 63. Kg6 Ke1 64. Kh7 Ke2 65. Qd6 Kf2 66. Kh8 Kg2 67. Kg7 Kh2 68. Kh7 Kg2 69. Kg6 Kh3 70. Kf7 Kg2 71. Kf6 Kh3 72. Kg6 Kg4 73. Kh7 Kh3 74. Kg8 Kg4 75. Kf7 Kf3 76. Kg7 Kg4 77. Kf8 Kh3 78. Ke7 Kg2 79. Kd7 Kf1 80. Kc7 Ke2 81. Qf6 Ke1 82. Kd7 Ke2 83. Ke7 Ke1 84. Kf8 Kd1 85. Kg7 Ke2 86. Kh7 Kd2 87. Kh6 Kc2 88. g4 Kb1 89. g5 Kc2 90. g6 Kd2 91. g7 Kc1 92. g8=Q Kd1 93. Kg7 Ke1 94. Qgd8 Ke2 95. Kh6 Ke1 96. Qd7 Ke2 97. Qh7 Kd2 98. Qhf7 Kd1 99. Kg7 Kd2 100. Kh7 Kd1 101. Kh6 Kd2 102. Kg7 Kd1 103. Q7g6 Ke2 104. Qe8+ Kd1 105. Kh6 Kc2 106. Qc8+ Kb1 107. Qb6+ Ka1 108. Qa8# 1-0
+
+[Event "Shatranj test match"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "25"]
+[White "shatranj"]
+[Black "shatranj-linear"]
+[Result "1-0"]
+[TimeControl "depth 4"]
+
+1. e4 e5 2. Nf3 Nf6 3. Nxe5 d6 4. Nf3 Nxe4 5. Qe2 d5 6. d3 Bb4+ 7. c3 Bg4 8. dxe4 Bxf3 9. Qxf3 dxe4 10. Qxe4+ Qe7 11. Nd2 Bc5 12. Qxe7+ Kxe7 13. Be2 a5 14. O-O Re8 15. Ne4 Kf8 16. Bf3 Nd7 17. Nxc5 Nxc5 18. Bf4 Kg8 19. Bxc7 a4 20. Rad1 Rac8 21. Bf4 Rcd8 22. Bd5 h5 23. Be3 b6 24. Bc6 Rxd1 25. Rxd1 Rc8 26. Bd5 Re8 27. h3 h4 28. Bf3 g6 29. Bd5 Re5 30. a3 Re8 31. Bf3 Kh8 32. Bc6 Rc8 33. Bd5 Kg7 34. Bc4 Rf8 35. Bb5 Rb8 36. c4 Rc8 37. Bxc5 bxc5 38. Bxa4 Kg8 39. Rd7 Re8 40. Kf1 Re4 41. Rd2 Rxc4 42. Bb3 Rc1+ 43. Rd1 Rxd1+ 44. Bxd1 Kh8 45. b3 Kh7 46. g3 hxg3 47. fxg3 Kh8 48. Be2 Kh7 49. Bc4 Kg7 50. a4 Kf8 51. h4 Kg7 52. a5 g5 53. hxg5 Kg6 54. a6 Kxg5 55. a7 Kg4 56. a8=Q f5 57. Qg8+ Kf3 58. Qg5 Ke4 59. Qf4# 1-0
+
+[Event "Shatranj test match"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "27"]
+[White "shatranj"]
+[Black "shatranj-linear"]
+[Result "0-1"]
+[TimeControl "depth 4"]
+
+1. e4 g6 2. d4 Bg7 3. Nc3 d6 4. h3 Nc6 5. Nf3 Nf6 6. d5 Ne5 7. Nxe5 dxe5 8. Bg5 O-O 9. a4 h6 10. Bh4 e6 11. Bc4 g5 12. Bg3 exd5 13. exd5 Re8 14. O-O Bf5 15. Bh2 Rc8 16. Qc1 c6 17. dxc6 Qd4 18. Bd3 Bxd3 19. cxb7 Bxf1 20. bxc8=Q Rxc8 21. Qxf1 Re8 22. Nb5 Qxb2 23. Qb1 Qxb1+ 24. Rxb1 Ne4 25. Nxa7 h5 26. Re1 f5 27. f3 Nc3 28. a5 Re6 29. Nc8 f4 30. h4 gxh4 31. Bxf4 Nd5 32. Bg5 h3 33. c4 Rg6 34. Be3 Rxg2+ 35. Kh1 Nxe3 36. Rxe3 Ra2 37. Rd3 Bf6 38. Rd6 Bh4 39. a6 Bf2 40. Rd8+ Kg7 41. Rd7+ Kg6 42. a7 Kg5 43. Rd5 Bg3 44. Rd1 Kf4 45. Rf1 h2 46. c5 Ke3 47. c6 e4 48. fxe4 Kxe4 49. Rc1 Bc7 50. Rb1 Kd4 51. Ne7 Rxa7 52. Ng8 Be5 53. Nh6 Rc7 54. Rc1 Ke4 55. Re1+ Kd5 56. Nf5 h4 57. Re2 h3 58. Re3 Rf7 59. Ng3 Rf2 60. Rxe5+ Kxe5 61. c7 Rc2 62. Nh5 Ke4 63. Nf6+ Kf3 64. Nd5 Kg3 65. c8=Q Rxc8 66. Nc3 Kg4 67. Ne4 Rc2 68. Nf6+ Kf4 69. Nh5+ Ke3 70. Nf4 Rc1+ 71. Kxh2 Kxf4 72. Kxh3 Rc2 73. Kh4 Rh2# 0-1
+
+[Event "Shatranj test match"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "26"]
+[White "shatranj-linear"]
+[Black "shatranj"]
+[Result "1/2-1/2"]
+[TimeControl "depth 4"]
+
+1. e4 e5 2. Nf3 Nf6 3. Nxe5 d6 4. Nf3 Nxe4 5. Nc3 Nxc3 6. dxc3 Nd7 7. Bd3 Nc5 8. O-O Nxd3 9. Qxd3 Be7 10. Bf4 O-O 11. Rae1 Qe8 12. Qe4 Be6 13. Qxb7 Qb8 14. Qb4 a5 15. Qa3 a4 16. Nd4 Qc8 17. Nxe6 fxe6 18. Qb4 a3 19. bxa3 g6 20. Bh6 Re8 21. Be3 Bf6 22. h4 Rf8 23. Bg5 Rb8 24. Qc4 d5 25. Qg4 Rb6 26. Bxf6 Rxf6 27. Qg5 Rf5 28. Qd2 Qb8 29. Qe3 Kg7 30. g4 Rf8 31. g5 Rf5 32. a4 Qc8 33. c4 c5 34. cxd5 exd5 35. a3 Ra6 36. a5 Ra7 37. h5 gxh5 38. Qd2 Kg6 39. f4 c4 40. Rf2 Ra8 41. Qe3 Ra6 42. Qe7 h6 43. gxh6 Kxh6 44. Rg2 Qf8 45. Re6+ Rxe6 46. Qxe6+ Qf6 47. Qxf6+ Rxf6 48. Rd2 Rxf4 49. Rxd5 Rf3 50. a4 Ra3 51. a6 Rxa4 52. Rc5 Rxa6 53. Rxc4 Rg6+ 54. Kh1 Rg4 55. Rc7 Kg6 56. c4 Kf6 57. c5 Rc4 58. Kh2 Ke5 59. Rh7 Rc2+ 60. Kg3 Rc3+ 61. Kh4 Kd4 62. Rd7+ Ke3 63. Re7+ Kd4 64. Rc7 Rc1 65. c6 Rh1+ 66. Kg5 Kc5 67. Rc8 h4 68. c7 Kd6 69. Kh6 Ra1 70. Kg7 Kd7 71. Rh8 Kxc7 72. Rxh4 Rf1 73. Rh7 Kd8 74. Kg6 Ra1 75. Rf7 Ke8 76. Rb7 Ra6+ 77. Kg7 Rd6 78. Rb8+ Kd7 79. Ra8 Ke7 80. Rh8 Rd5 81. Rb8 Rg5+ 82. Kh6 Re5 83. Rg8 Rf5 84. Rc8 Rb5 85. Rh8 Kf7 86. Rh7+ Kf6 87. Ra7 Kf5 88. Ra8 Rb1 89. Ra4 Rh1+ 90. Kg7 Rf1 91. Ra7 Kg4 92. Rc7 Kg3 93. Rc8 Kh4 94. Rb8 Rf3 95. Kh6 Rf6+ 96. Kh7 Rf3 97. Kg7 Kg5 98. Rb4 Kf5 99. Rb7 Ke6 100. Rb5 Rf7+ 101. Kh6 Rf5 102. Rb8 Kf6 103. Rb3 Kf7 104. Rb7+ Kg8 105. Kg6 Rf3 106. Re7 Rg3+ 107. Kh6 Rf3 108. Rg7+ Kf8 109. Rc7 Rf5 110. Kg6 Rf1 111. Rc8+ Ke7 112. Rb8 Rf6+ 113. Kg5 Rd6 114. Ra8 Rd5+ 115. Kg6 Rd6+ 116. Kg7 Rd7 117. Ra6 Rb7 118. Rh6 Rb5 119. Rh4 Kd7 120. Rg4 Kd8 121. Rg6 Ke7 1/2-1/2
+
+[Event "Shatranj test match"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "29"]
+[White "shatranj"]
+[Black "shatranj-linear"]
+[Result "0-1"]
+[TimeControl "depth 4"]
+
+1. d4 f5 2. g3 Nf6 3. Bg2 e6 4. c4 d5 5. cxd5 Bb4+ 6. Kf1 exd5 7. a3 Be7 8. Nf3 O-O 9. Bf4 Nh5 10. Be3 Nc6 11. Ne5 f4 12. gxf4 Nxf4 13. Nc3 Be6 14. Bxf4 Rxf4 15. Nxc6 bxc6 16. Kg1 Bh4 17. Bf3 Bh3 18. Ne4 dxe4 19. Qb3+ Kh8 20. Bg2 Bxf2+ 21. Kf1 Bxg2+ 22. Kxg2 Qg5+ 23. Qg3 Bxg3 24. hxg3 Rg4 25. Rad1 Rxg3+ 26. Kf1 Rb8 27. b3 Rbxb3 28. a4 Rbf3+ 29. Ke1 Rg1+ 30. Rxg1 Qxg1+ 31. Kd2 Qxd4+ 32. Ke1 Qf2+ 33. Kd2 Rd3+ 34. Kc1 Qc5+ 35. Kb2 Qc3+ 36. Ka2 Qb3+ 37. Ka1 Rxd1# 0-1
+
+[Event "Shatranj test match"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "28"]
+[White "shatranj-linear"]
+[Black "shatranj"]
+[Result "0-1"]
+[TimeControl "depth 4"]
+
+1. e4 g6 2. d4 Bg7 3. Nc3 d6 4. Nf3 Nd7 5. Bc4 a6 6. Ng5 e6 7. O-O Nb6 8. Bb3 Bf6 9. Qd2 Ne7 10. Qf4 Nc6 11. Rd1 O-O 12. Be3 h6 13. Nf3 h5 14. Rd2 Nd7 15. Rad1 Ne7 16. a4 b5 17. axb5 axb5 18. Nxb5 Bb7 19. e5 Bxf3 20. Qxf3 Bg7 21. exd6 cxd6 22. Nxd6 Nf6 23. Qf4 Ned5 24. Bxd5 Nxd5 25. Nb7 Qb6 26. Qd6 Qxb7 27. c4 Rfd8 28. Qg3 Nxe3 29. Qxe3 Ra2 30. b3 Rxd2 31. Rxd2 Qb6 32. c5 Qb7 33. h4 Qd5 34. Qg5 Qxg5 35. hxg5 Bxd4 36. c6 Bb6 37. Rd7 Rc8 38. Rb7 Rxc6 39. g3 Bc7 40. Ra7 Kg7 41. Ra8 Bd6 42. Kg2 Rc5 43. f4 Bf8 44. Rb8 e5 45. Kh3 exf4 46. gxf4 Rf5 47. Kg2 Rxf4 48. Kh2 Be7 49. Rb5 Rg4 50. Kh1 Bxg5 51. Re5 h4 52. Re2 Bd8 53. Re8 Bf6 54. Rb8 g5 55. b4 Be5 56. Re8 Bf4 57. b5 Rg3 58. b6 Rb3 59. b7 Rb1+ 60. Kg2 Rxb7 61. Kh3 Rb3+ 62. Kg4 Rg3+ 63. Kf5 h3 64. Re2 Rg1 65. Re5 Bxe5 66. Kxe5 h2 67. Kd6 h1=Q 68. Kd7 Qa8 69. Kd6 Qa7 70. Kd5 Rg4 71. Kd6 Kh6 72. Kd5 Qd7+ 73. Kc5 Qc7+ 74. Kd5 Qc4+ 75. Kd6 Rd4+ 76. Ke7 Qe6+ 77. Kf8 Rd8# 0-1
+
+[Event "Shatranj test match"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "30"]
+[White "shatranj-linear"]
+[Black "shatranj"]
+[Result "1/2-1/2"]
+[TimeControl "depth 4"]
+
+1. d4 f5 2. g3 Nf6 3. Bg2 e6 4. Nc3 c6 5. Nf3 Be7 6. O-O d5 7. Bf4 c5 8. Nb5 Na6 9. Ne5 Nh5 10. Be3 f4 11. gxf4 O-O 12. Qd2 Qe8 13. a4 c4 14. b3 Nf6 15. bxc4 Ne4 16. Bxe4 dxe4 17. Nc3 b6 18. Nxe4 Bb7 19. Ng5 Bxg5 20. fxg5 Rd8 21. Qc3 Rf5 22. Rad1 Qh5 23. Rfe1 Rdf8 24. a5 Kh8 25. Qb3 Rxe5 26. d5 Qg4+ 27. Kf1 Ref5 28. axb6 axb6 29. Qxb6 Rb8 30. Qxe6 Nc7 31. Qd6 Qxc4 32. Bb6 Na6 33. Ba7 Re8 34. Qd7 Qc8 35. Qxc8 Rxc8 36. d6 Bc6 37. h4 Kg8 38. d7 Rd8 39. Rd6 Rxd7 40. Rxc6 Rxa7 41. Ra1 Rd5 42. Raxa6 Rxa6 43. Rxa6 Rd4 44. Ra8+ Kf7 45. e3 Rxh4 46. Ra7+ Kg6 47. Rc7 Rh5 48. f4 h6 49. gxh6 Kxh6 50. Kg2 Rd5 51. c4 Rd6 52. Kf2 Kh7 53. f5 Rh6 54. c5 Rf6 55. e4 Kh6 56. Kg3 Kh7 57. Kf4 Ra6 58. Ke5 Rf6 59. c6 Kh6 60. Kd5 g6 61. fxg6 Rxg6 62. e5 Rg4 63. e6 Kg6 64. e7 Kf7 65. Ra7 Rg5+ 66. Kd6 Rg6+ 67. Kc5 Re6 68. c7 Re5+ 69. Kc6 Re6+ 70. Kd5 Rxe7 71. c8=Q Rxa7 72. Qf5+ Kg8 73. Qg6+ Rg7 74. Qd6 Kh8 75. Qf6 Kg8 76. Kc6 Kh8 77. Kb6 Kh7 78. Qf8 Rg6+ 79. Kc7 Rg8 80. Qf5+ Kh8 81. Qf6+ Kh7 82. Kd7 Rg7+ 83. Kd8 Rg8+ 84. Kc7 Rg7+ 85. Kc8 Rg8+ 86. Kb7 Rg7+ 87. Kb8 Rg8+ 88. Ka7 Rg7+ 89. Kb6 Rg6 90. Qc6 Rxc6+ 91. Kxc6 1/2-1/2
+
+[Event "Shatranj test match"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "31"]
+[White "shatranj"]
+[Black "shatranj-linear"]
+[Result "1-0"]
+[TimeControl "depth 4"]
+
+1. Nf3 d5 2. g3 Nf6 3. Bg2 c6 4. d3 e5 5. Nxe5 Bd6 6. Nf3 O-O 7. Bg5 Qb6 8. Qc1 Be6 9. a3 Nbd7 10. O-O h6 11. Be3 c5 12. Bf4 Bxf4 13. gxf4 Rae8 14. Rd1 d4 15. a4 a5 16. Nh4 Bd5 17. Bxd5 Nxd5 18. Re1 Qf6 19. Ng2 g5 20. fxg5 hxg5 21. c3 Ne5 22. cxd4 Ng4 23. f3 Qxd4+ 24. e3 Ngxe3 25. Kh1 Qxd3 26. Nc3 g4 27. Nxd5 Nxd5 28. Qg5+ Kh8 29. Qh5+ Kg7 30. Qxg4+ Kh8 31. Red1 Qb3 32. Qh5+ Kg8 33. Qxd5 Qxb2 34. Qg5+ Kh8 35. Qxc5 Qe2 36. Rac1 Qxf3 37. Qc3+ Qxc3 38. Rxc3 Rd8 39. Rb1 Rd7 40. Nf4 Kg7 41. Nh5+ Kh8 42. Ng3 Rfd8 43. Kg2 Kg8 44. Rb5 Rd2+ 45. Kf3 Rxh2 46. Rxb7 Ra2 47. Rb5 Rxa4 48. Re3 Ra2 49. Nf5 a4 50. Rb4 a3 51. Ra4 Ra1 52. Raxa3 Rf1+ 53. Kg4 Kh7 54. Ng3 Rb1 55. Kh3 Rd2 56. Ra5 Rc2 57. Rh5+ Kg6 58. Rh4 Kg7 59. Rg4+ Kh7 60. Rge4 Kg6 61. Ra4 Kh7 62. Ra7 Rf2 63. Re4 Kg7 64. Ra5 Kh7 65. Rh5+ Kg7 66. Rg5+ Kh6 67. Reg4 Rh1+ 68. Nxh1 Rf3+ 69. Ng3 Rxg3+ 70. Rxg3 f6 71. Rf5 Kh7 72. Rh5# 1-0
+
+[Event "Shatranj test match"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "33"]
+[White "shatranj"]
+[Black "shatranj-linear"]
+[Result "1-0"]
+[TimeControl "depth 4"]
+
+1. e4 e5 2. Nc3 Nf6 3. f4 d5 4. fxe5 Nxe4 5. Nxe4 dxe4 6. d4 Nc6 7. c3 Be6 8. Be3 Qd5 9. Ne2 O-O-O 10. Nf4 Qd7 11. Nxe6 Qxe6 12. Qc2 f6 13. exf6 gxf6 14. O-O-O Bg7 15. Qa4 Rhe8 16. h3 Kb8 17. Bb5 a6 18. Bxc6 Qxc6 19. Qxc6 bxc6 20. h4 h5 21. Rdf1 Rd5 22. Kc2 a5 23. Rf2 a4 24. c4 Rdd8 25. b4 a3 26. Kc3 Rf8 27. g3 Rf7 28. Rhf1 Rfd7 29. Rf5 Re8 30. Rxh5 Kb7 31. Ra5 Ra8 32. Rff5 Rdd8 33. Rxa8 Rxa8 34. g4 Re8 35. Ra5 Ra8 36. Rxa8 Kxa8 37. Bd2 Kb8 38. Bc1 Ka8 39. Be3 Kb8 40. h5 Bf8 41. h6 Ka8 42. h7 Bg7 43. Kb3 Kb7 44. Bf4 f5 45. gxf5 Bxd4 46. Kxa3 Kb8 47. c5 Bh8 48. Bg5 Ka8 49. f6 Kb7 50. f7 Bg7 51. Bf6 Bxf6 52. f8=Q Be5 53. Qe7 Bd4 54. Qxe4 Bg7 55. b5 Ka7 56. Qe7 Ba1 57. Qxc7+ Ka8 58. h8=Q+ Bxh8 59. Qc8+ Ka7 60. b6# 1-0
+
+[Event "Shatranj test match"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "32"]
+[White "shatranj-linear"]
+[Black "shatranj"]
+[Result "0-1"]
+[TimeControl "depth 4"]
+
+1. Nf3 d5 2. g3 Nf6 3. Bg2 c6 4. O-O h6 5. d4 Bf5 6. Nc3 e6 7. Nh4 Bh7 8. Be3 Bd6 9. Rc1 O-O 10. Re1 Bc7 11. Qd2 Nbd7 12. Rcd1 Qb8 13. h3 Kh8 14. a4 Nh5 15. Nf3 a5 16. h4 Kg8 17. Kh1 Ndf6 18. Bh3 Ra6 19. b3 Rb6 20. Kg1 Rb4 21. g4 Ne4 22. Nxe4 dxe4 23. gxh5 exf3 24. exf3 Qd8 25. Bf4 Bxf4 26. Qxf4 c5 27. c3 Rxb3 28. dxc5 Qc8 29. Qd6 Bc2 30. Rd5 Qe8 31. Rd4 Qc6 32. Bg2 Rxc3 33. Qxc6 bxc6 34. Re5 Rb8 35. f4 Rb4 36. Rxb4 axb4 37. Bxc6 b3 38. Be4 b2 39. Bxc2 Rxc2 40. Re1 Rc1 41. Kf1 Rxe1+ 42. Kxe1 b1=Q+ 43. Ke2 Qc2+ 44. Kf1 Qc4+ 45. Kg2 Qxc5 46. Kg3 Qa7 47. Kg2 Qxa4 48. Kg3 Qa7 49. Kf3 Kh7 50. Kg3 f6 51. Kf3 Kh8 52. Kg3 Kg8 53. Kf3 Kf8 54. Kg3 Kf7 55. Kf3 f5 56. Kg2 Kf6 57. Kh3 Qc5 58. Kg2 Qc6+ 59. Kg3 Qa8 60. f3 Qa6 61. Kf2 Qb7 62. Kg2 Qb8 63. Kg3 Qf8 64. Kg2 Qc5 65. Kh3 Qc7 66. Kg3 Qd8 67. Kg2 Qd7 68. Kh3 Qf7 69. Kg2 Qb7 70. Kf2 Qa6 71. Kg2 Qc6 72. Kf2 Qc2+ 73. Ke3 Qc5+ 74. Kd3 Qc7 75. Ke3 Qc2 76. Kd4 Qc8 77. Kd3 Qc5 78. Ke2 Qd4 79. Kf1 Qd2 80. Kg1 Qa2 81. Kh1 Qe2 82. Kg1 Qc2 83. Kh1 Qc6 84. Kg2 Qe8 85. Kh3 Qd7 86. Kg2 Qd8 87. Kf1 Qc8 88. Kg2 Qg8 89. Kh2 Kf7 90. Kg2 Qc8 91. Kh2 Qa8 92. Kg2 Qa7 93. Kh3 Ke7 94. Kg2 Kd8 95. Kh3 Kd7 96. Kg2 Ke7 97. Kh3 Kf7 98. Kg3 Kf8 99. Kg2 Kg8 100. Kh3 Qe7 101. Kg3 Kh7 102. Kh3 Qd7 103. Kg3 Qd2 104. Kh3 Qxf4 105. Kg2 Qxh4 106. Kf1 f4 107. Ke2 e5 108. Kd3 Qe7 109. Ke4 Qe6 110. Kd3 Qc6 111. Ke2 Qa6+ 112. Ke1 Qa7 113. Kf1 Kg8 114. Ke2 Qe3+ 115. Kd1 Qxf3+ 116. Kc2 Qc6+ 117. Kb3 Qe6+ 118. Kb4 f3 119. Kc5 f2 120. Kb4 Qe7+ 121. Kb3 f1=Q 122. Kc3 Qa3+ 123. Kc2 Qfd3# 0-1
+
+[Event "Shatranj test match"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "34"]
+[White "shatranj-linear"]
+[Black "shatranj"]
+[Result "1-0"]
+[TimeControl "depth 4"]
+
+1. e4 e5 2. Nc3 Nf6 3. f4 d5 4. Bb5+ c6 5. fxe5 Nxe4 6. Nxe4 cxb5 7. Ng3 d4 8. Nf3 Bg4 9. Qe2 Nc6 10. Qxb5 Qb6 11. Qe2 Bc5 12. Qe4 Bxf3 13. gxf3 O-O 14. f4 f6 15. Qd5+ Kh8 16. Ne4 Be7 17. exf6 Bxf6 18. Nxf6 Rxf6 19. Qe4 Nb4 20. f5 Qb5 21. c4 Qe8 22. Qxe8+ Rxe8+ 23. Kd1 Rxf5 24. h4 Kg8 25. Rg1 Rf4 26. h5 Rh4 27. a3 Nc6 28. Re1 Ne5 29. d3 h6 30. Kc2 Re7 31. Bd2 b6 32. Rad1 Kh7 33. Bb4 Re8 34. Kb1 Re6 35. Re4 Rxe4 36. dxe4 Nc6 37. Re1 Nxb4 38. axb4 Rc6 39. b3 d3 40. Rd1 Rd6 41. b5 Rd4 42. Rd2 Kh8 43. e5 Kh7 44. e6 Kg8 45. Rd1 Kf8 46. Kb2 Ke7 47. Kc3 Rd6 48. Rxd3 Rxd3+ 49. Kxd3 Kxe6 50. Ke4 Kd6 51. Kf5 Kc5 52. Kg6 Kb4 53. Kxg7 Kc3 54. Kxh6 Kxb3 55. Kg7 Kxc4 56. h6 Kb3 57. h7 Kb2 58. h8=Q Kb3 59. Qe8 Kb2 60. Qf7 a5 61. bxa6 Ka3 62. a7 Kb2 63. a8=Q b5 64. Qaf8 b4 65. Qxb4+ Kc1 66. Qc3+ Kb1 67. Qfb3# 1-0
+
+[Event "Shatranj test match"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "35"]
+[White "shatranj"]
+[Black "shatranj-linear"]
+[Result "0-1"]
+[TimeControl "depth 4"]
+
+1. d4 Nf6 2. c4 c5 3. d5 e6 4. Nc3 exd5 5. cxd5 Bd6 6. e4 O-O 7. Bg5 h6 8. Bh4 Re8 9. Be2 Be5 10. Nf3 Bxc3+ 11. bxc3 g5 12. Bg3 Nxe4 13. Bxb8 Rxb8 14. Rc1 Qa5 15. O-O Nxc3 16. Rxc3 Qxc3 17. Re1 g4 18. Nd2 d6 19. Nf1 Bf5 20. Ne3 Rxe3 21. fxe3 Qxe3+ 22. Kh1 Re8 23. Qa4 a6 24. a3 Re5 25. Qa5 Qf2 26. Qd8+ Kg7 27. Rf1 Qxe2 28. Kg1 Rxd5 29. h3 Qe3+ 30. Kh1 gxh3 31. Rg1 Be4 32. Kh2 hxg2 33. Qh4 Qxg1+ 34. Kxg1 Rd1+ 35. Qe1 Rxe1+ 36. Kh2 g1=Q+ 37. Kh3 Qg2+ 38. Kh4 Rh1# 0-1
+
+[Event "Shatranj test match"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "36"]
+[White "shatranj-linear"]
+[Black "shatranj"]
+[Result "1-0"]
+[TimeControl "depth 4"]
+
+1. d4 Nf6 2. c4 c5 3. d5 e6 4. Nc3 b5 5. cxb5 Nxd5 6. Nxd5 exd5 7. Qxd5 Qa5+ 8. Bd2 Qxb5 9. Qxa8 Be7 10. Bc3 O-O 11. Qxa7 Nc6 12. Qc7 Ba6 13. Qxd7 Qb6 14. Nf3 Bf6 15. Bxf6 Nb4 16. Be7 Nc2+ 17. Kd1 Qxb2 18. Bxf8 Ne3+ 19. fxe3 Qxa1+ 20. Kd2 Qxa2+ 21. Kd1 Qb1+ 22. Kd2 Qa2+ 23. Ke1 Qb1+ 24. Kf2 Bb5 25. Qd8 h5 26. Bxc5+ Kh7 27. Qf8 Qc2 28. Nd4 Qd1 29. Nxb5 h4 30. Qxf7 h3 31. Bd4 Qxd4 32. exd4 Kh8 33. gxh3 g5 34. Bg2 g4 35. Qf8+ Kh7 36. Be4# 1-0
+
+[Event "Shatranj test match"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "37"]
+[White "shatranj"]
+[Black "shatranj-linear"]
+[Result "1-0"]
+[TimeControl "depth 4"]
+
+1. e4 c5 2. Nc3 Nc6 3. g3 g6 4. h3 Nf6 5. Bg2 Bg7 6. d3 O-O 7. g4 e5 8. a3 Nd4 9. Rb1 Qc7 10. Nge2 h5 11. g5 Nxe2 12. Qxe2 Ne8 13. Nd5 Qd6 14. f4 Nc7 15. Nxc7 Qxc7 16. f5 gxf5 17. exf5 h4 18. f6 Bh8 19. Qe3 d6 20. Bd5 Be6 21. Bxe6 fxe6 22. Qe4 Qh7 23. a4 Qxe4+ 24. dxe4 d5 25. b4 cxb4 26. Rxb4 Rac8 27. Rh2 Rf7 28. exd5 exd5 29. Rxh4 a5 30. Rg4 Rfc7 31. Kd1 Rf7 32. Rd2 Rd7 33. Rd3 Re8 34. c4 Red8 35. Bd2 dxc4 36. Rxd7 Rxd7 37. Ke2 Rd4 38. Be1 b6 39. Bg3 Rxg4 40. hxg4 e4 41. Ke3 c3 42. Be1 Bxf6 43. gxf6 c2 44. Bd2 Kf7 45. g5 Kg8 46. g6 Kh8 47. Kxe4 c1=Q 48. Bxc1 b5 49. axb5 a4 50. b6 Kg8 51. Kf5 a3 52. b7 Kh8 53. b8=Q# 1-0
+
+[Event "Shatranj test match"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "39"]
+[White "shatranj"]
+[Black "shatranj-linear"]
+[Result "0-1"]
+[TimeControl "depth 4"]
+
+1. d4 Nf6 2. Nf3 e6 3. c4 b6 4. Qc2 Nc6 5. e4 Bd6 6. e5 Bb4+ 7. Nc3 Ng4 8. a3 Bxc3+ 9. Qxc3 O-O 10. h3 Nh6 11. d5 exd5 12. cxd5 Ne7 13. Bxh6 gxh6 14. Bc4 b5 15. Ba2 d6 16. e6 Bb7 17. Rd1 fxe6 18. dxe6 Rf4 19. O-O d5 20. Rde1 d4 21. Qb3 Bd5 22. Qxb5 Bxa2 23. Qh5 Rf6 24. Ne5 Bxe6 25. Ng4 Bxg4 26. hxg4 Rc8 27. g5 hxg5 28. Qxg5+ Ng6 29. Re4 Rf4 30. Qxf4 Nxf4 31. Rxf4 h5 32. Re1 d3 33. b3 d2 34. Rd1 Qe7 35. Rxd2 Qe1+ 36. Kh2 Qxd2 37. Kg3 c5 38. b4 cxb4 39. Rxb4 Rf8 40. Kh2 Rxf2 41. Rb8+ Kg7 42. Rb7+ Kg6 43. Kh1 Qg5 44. Rg7+ Kxg7 45. g3 Qc1# 0-1
+
+[Event "Shatranj test match"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "38"]
+[White "shatranj-linear"]
+[Black "shatranj"]
+[Result "1/2-1/2"]
+[TimeControl "depth 4"]
+
+1. e4 c5 2. Nc3 Nc6 3. g3 g6 4. Nf3 Bg7 5. Bc4 d6 6. O-O a6 7. Ng5 Ne5 8. d3 h6 9. Nxf7 Nxf7 10. Be3 Bxc3 11. bxc3 Ne5 12. Bxg8 Rxg8 13. Bxh6 Rh8 14. Bf4 Rh7 15. d4 Nf7 16. dxc5 g5 17. Be3 dxc5 18. Qxd8+ Kxd8 19. Rad1+ Ke8 20. Rd5 b6 21. Rdd1 Be6 22. Rb1 b5 23. Bxc5 Bc4 24. Rfe1 Rc8 25. Bd4 e5 26. Be3 Ke7 27. Rbd1 g4 28. a3 Be6 29. Rd3 Kf8 30. Ba7 Rc4 31. f3 gxf3 32. Rxf3 Ke8 33. Bf2 Rh3 34. Kh1 Nd6 35. Rfe3 Kf7 36. Kg1 a5 37. Kh1 Ne8 38. Kg2 Bg4 39. Kh1 Nf6 40. Kg2 a4 41. Kg1 Kg8 42. Kg2 Kh8 43. Bg1 Kh7 44. Bf2 Kg6 45. Bg1 Kf7 46. Bf2 Be6 47. Bg1 Kg6 48. Kh1 Rh7 49. Rb1 Nxe4 50. Rxb5 Bg4 51. Rxe5 Nd2 52. Bf2 Nf3 53. h4 Nxe5 54. Rxe5 Bf5 55. Bd4 Bxc2 56. Re8 Bb3 57. Kg1 Kf7 58. Rd8 Ke6 59. Rg8 Kd7 60. Rb8 Rh5 61. Kh1 Kc7 62. Re8 Rb5 63. Re7+ Kc8 64. Kg1 Ba2 65. Re8+ Kd7 66. Re1 Kc7 67. Be5+ Kc8 68. Bd4 Kb8 69. Re8+ Rc8 70. Be5+ Kb7 71. Re7+ Ka8 72. Kh2 Rb2+ 73. Kg1 Rb1+ 74. Kf2 Rg8 75. h5 Rf8+ 76. Ke2 Bg8 77. h6 Rg1 78. h7 Bxh7 79. Rxh7 Re8 80. Kf2 Rb1 81. Bd4 Re6 82. Ra7+ Kb8 83. Rxa4 Rb7 84. Rb4 Kc7 85. a4 Kc6 86. Rxb7 Kxb7 87. a5 Kc7 88. Be3 Kb7 89. Bb6 Kc6 90. c4 Re4 91. c5 Ra4 92. Kg2 Ra3 93. Kh3 Ra4 94. g4 Ra3+ 95. Kh4 Ra4 96. Kg5 Rd4 97. a6 Ra4 98. a7 Kb7 99. Kh6 Rxg4 100. c6+ Ka8 101. c7 Rh4+ 102. Kg6 Rg4+ 103. Kf7 Rc4 104. Kf6 Rxc7 105. Kf5 Rc4 106. Kg5 Rb4 107. Be3 Kb7 108. Kh6 Rb5 109. Bd4 Ra5 110. Kg7 Rd5 111. Be3 Rd3 112. Bc5 Rc3 113. Bd4 Rc4 114. Be3 Rc6 115. Kf7 Rc3 116. Bd4 Rd3 117. Bc5 Rd5 118. Be3 Ra5 119. Kg7 Ra2 120. Bc5 Ra1 121. Bd4 Rd1 122. Bf2 Rf1 123. Be3 Ka8 124. Bd4 Rf4 125. Bc5 Rf5 126. Bb6 Rb5 127. Bd4 Rd5 128. Be3 Re5 129. Bf2 Ra5 130. Kh6 Kb7 131. Bd4 Rd5 132. Bg1 Rd8 133. Be3 Ka8 134. Bf2 Rh8+ 135. Kg6 Rc8 136. Kh5 Rf8 137. Bd4 Rd8 138. Be3 Rh8+ 139. Kg6 Re8 140. Bd4 Rd8 141. Bc5 Kb7 142. Kg7 Re8 143. Bd4 Re4 144. Bf2 Ka8 145. Kh6 Rf4 146. Be3 Rf3 147. Bc5 Rh3+ 148. Kg7 Rc3 149. Bd4 Rc4 150. Be3 Re4 151. Bc5 Rf4 152. Kg6 Rc4 153. Bf2 Rc3 154. Bd4 1/2-1/2
+
+[Event "Shatranj test match"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "40"]
+[White "shatranj-linear"]
+[Black "shatranj"]
+[Result "0-1"]
+[TimeControl "depth 4"]
+
+1. d4 Nf6 2. Nf3 e6 3. c4 b6 4. Nc3 Bb7 5. Bf4 Be7 6. Nb5 d6 7. Qc2 O-O 8. O-O-O Nbd7 9. e3 Nh5 10. Bd3 Nxf4 11. exf4 g6 12. Rhe1 Bxf3 13. gxf3 c6 14. Nc3 Rc8 15. Kb1 Bf6 16. Ne4 Qe7 17. Qc3 Bg7 18. b4 d5 19. Ng3 c5 20. bxc5 bxc5 21. Ne2 Qd8 22. cxd5 Qb6+ 23. Qb3 c4 24. Qxb6 Nxb6 25. Bc2 Nxd5 26. a4 Rfd8 27. a5 Rb8+ 28. Ka1 Nb4 29. Be4 f5 30. Bb1 a6 31. h4 Bh6 32. Nc3 Rd6 33. h5 Bg7 34. hxg6 hxg6 35. Rg1 Bxd4 36. Rc1 Rb5 37. Rxg6+ Kh7 38. Rg5 Bxc3+ 39. Rxc3 Rd2 40. Rh5+ Kg6 41. Rg5+ Kf7 42. Ra3 Kf8 43. Rg6 Ke7 44. Rg2 c3 45. Rg8 c2 46. Rc8 cxb1=Q+ 47. Kxb1 Nc2+ 48. Kc1 Nxa3 49. Kxd2 Rxa5 50. Kc1 Kf7 51. Rc7+ Kg6 52. Rc6 Kf6 53. Rc8 Rd5 54. Rf8+ Ke7 55. Ra8 a5 56. Kb2 Nc4+ 57. Kc2 Nd6 58. Kc3 Ne8 59. Rc8 Kf7 60. Rb8 Rd7 61. Ra8 Ng7 62. Rh8 a4 63. Ra8 a3 64. Rxa3 Ne8 65. Ra8 Ke7 66. Rb8 Kf8 67. Rc8 Rd5 68. Rb8 Kf7 69. Rb7+ Kf6 70. Rb8 Ke7 71. Rb7+ Kd8 72. Rb8+ Kd7 73. Ra8 Ke7 74. Rb8 Rd7 75. Rc8 Kf8 76. Rb8 Rd6 77. Ra8 Ke7 78. Ra7+ Kf6 79. Ra8 Kf7 80. Ra7+ Kg8 81. Ra8 Kf8 82. Rb8 Kf7 83. Rb7+ Kf6 84. Rb8 Nc7 85. Kc4 Nd5 86. Kc5 Rd7 87. Kc6 Ke7 88. Rc8 Ra7 89. Rg8 Rc7+ 90. Kb5 Kf7 91. Rb8 Nxf4 92. Kb6 Nd5+ 93. Kb5 Kf6 94. Rf8+ Rf7 95. Rb8 Rh7 96. Kc6 Ke5 97. Rb7 Rxb7 98. Kxb7 Kf4 99. Kc6 Kxf3 100. Kd6 Nf4 101. Ke5 Kg4 102. Kd6 Kg5 103. Ke5 Nd3+ 104. Kd6 e5 105. f3 Kf4 106. Ke6 Nc5+ 107. Kf6 Na4 108. Kg6 Nb6 109. Kf6 Nd5+ 110. Ke6 Nc3 111. Kf6 Nb1 112. Kg6 Na3 113. Kf6 Nb5 114. Kg6 Nd4 115. Kf6 Nxf3 116. Kg6 e4 117. Kh7 Ke3 118. Kh8 Ng5 119. Kg7 f4 120. Kf6 Nf3 121. Kf7 Ne5+ 122. Kf6 Nc6 123. Kf7 f3 124. Kg8 Ne5 125. Kg7 f2 126. Kf6 f1=Q+ 127. Kxe5 Qb5+ 128. Ke6 Qg5 129. Kf7 Kd3 130. Ke6 e3 131. Kf7 Qe5 132. Kf8 Qf6+ 133. Ke8 e2 134. Kd7 Qf8 135. Kc7 Qe7+ 136. Kb6 Qf6+ 137. Kc7 Qg7+ 138. Kb6 Qd7 139. Kc5 Qd4+ 140. Kb5 Qa7 141. Kc6 Kc4 142. Kd6 Kb5 143. Ke5 e1=Q+ 144. Kf5 Ka4 145. Kf6 Qae7+ 146. Kg6 Q1e4+ 147. Kh6 Q4h7# 0-1
+

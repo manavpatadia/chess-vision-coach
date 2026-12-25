@@ -2,17 +2,17 @@
 
 Upload a screenshot of a chess position (from chess.com, or even a phone photo of your monitor) and get:
 
-- **the best move**, found by Stockfish
+- **the best move**, found by Stockfish or by **Shatranj, this project's own chess engine** (Python search + a small neural network trained from scratch)
 - **a plain-English explanation of why it is best** (checks, captures, forks, discovered attacks, material won)
 - **your opponent's threats**: what they would play if it were their move, loose pieces, pins and checks
 
 The board is read with classic computer vision (OpenCV), the position is checked with real chess rules, and the explanation is written only from facts that the code has verified. An LLM (Gemini) can optionally polish the wording, but it is never allowed to invent the chess.
 
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB)
-![Stockfish](https://img.shields.io/badge/engine-Stockfish-769656)
+![Engines](https://img.shields.io/badge/engines-Stockfish%20%7C%20Shatranj-769656)
 ![Streamlit](https://img.shields.io/badge/UI-Streamlit-FF4B4B)
 ![OpenCV](https://img.shields.io/badge/vision-OpenCV-5C3EE8)
-![Tests](https://img.shields.io/badge/tests-82%20passing-2ea44f)
+![Tests](https://img.shields.io/badge/tests-113%20passing-2ea44f)
 ![License](https://img.shields.io/badge/license-GPL--3.0-blue)
 
 | Input: a screenshot | Output: best move (green) and explanation |
@@ -29,16 +29,17 @@ The board is read with classic computer vision (OpenCV), the position is checked
 
 1. [Features](#features)
 2. [How it works](#how-it-works)
-3. [Project structure](#project-structure)
-4. [Setup](#setup)
-5. [Using the app](#using-the-app)
-6. [Command-line usage](#command-line-usage)
-7. [Configuration](#configuration)
-8. [Running the tests](#running-the-tests)
-9. [Design decisions](#design-decisions)
-10. [Limitations](#limitations)
-11. [Fair play](#fair-play)
-12. [License and credits](#license-and-credits)
+3. [Shatranj: our own engine](#shatranj-our-own-engine)
+4. [Project structure](#project-structure)
+5. [Setup](#setup)
+6. [Using the app](#using-the-app)
+7. [Command-line usage](#command-line-usage)
+8. [Configuration](#configuration)
+9. [Running the tests](#running-the-tests)
+10. [Design decisions](#design-decisions)
+11. [Limitations](#limitations)
+12. [Fair play](#fair-play)
+13. [License and credits](#license-and-credits)
 
 ---
 
@@ -49,11 +50,12 @@ The board is read with classic computer vision (OpenCV), the position is checked
 | Board detection | Finds the board in a full browser screenshot, a mobile screenshot, a cropped board or a tilted phone photo of a screen (perspective correction). |
 | Piece recognition | Learns **your** chess.com piece set from one screenshot of the starting position, then reads all 64 squares. Copes with last-move highlights, coordinates and JPEG noise. |
 | Position building | Works out board orientation (from the coordinates, or from pawn structure), the side to move (from the last-move highlight), castling rights and en passant. Fixes impossible readings with chess rules. |
-| Analysis | Stockfish's top 1-5 moves with evaluations and expected lines. |
+| Analysis | The top 1-5 moves with evaluations and expected lines, from Stockfish or from our own engine. |
+| Own engine | **Shatranj**: iterative-deepening alpha-beta search in Python and an NNUE-style neural network (768 -> 2x128 -> 1) trained with numpy. Speaks UCI, so it also works in any chess GUI. |
 | Threats | Null-move search ("what if I passed?") plus checks for hanging pieces, pins and available checks. |
 | Explanation | Rule-based writer that always works offline; optional Gemini writer that only rephrases verified facts. |
-| Interfaces | Streamlit web app and two command-line scripts. |
-| Quality | 82 automated tests, including a different piece style to prove calibration works on any theme. |
+| Interfaces | Streamlit web app, command-line scripts, and a UCI engine. |
+| Quality | 113 automated tests, including a different piece style to prove calibration works on any theme. |
 
 ---
 
@@ -70,7 +72,7 @@ flowchart LR
     POS --> OK{"Legal position?"}
     OK -- "no" --> FIX["You fix a square<br/>or the FEN"]
     FIX --> OK
-    OK -- "yes" --> ENG["engine<br/>Stockfish top moves"]
+    OK -- "yes" --> ENG["engine<br/>Stockfish or Shatranj (UCI):<br/>top moves"]
     ENG --> THR["engine<br/>null-move threat search"]
     ENG --> FACTS["tactics<br/>verified chess facts"]
     THR --> FACTS
@@ -141,6 +143,125 @@ flowchart TD
 
 ---
 
+## Shatranj: our own engine
+
+Besides Stockfish, the app can analyse with **Shatranj**, a chess engine written for this project and named after the Persian/Indian ancestor of modern chess. The search is pure Python, the evaluation is a small neural network trained from scratch with numpy, and it speaks the standard UCI protocol, so it plugs into the app exactly like Stockfish does (and into any chess GUI).
+
+Choose it with the **Analyse with** switch in the sidebar, `--engine shatranj` on the command line, or `CHESS_ENGINE=shatranj` in `.env`. It needs no download.
+
+### How strong is it?
+
+Measured in 40 games against Stockfish with its strength limited to **1800 Elo** (`UCI_LimitStrength`), at 30 seconds + 0.3 seconds per game:
+
+| Result | Score | Estimated rating |
+|---|---|---|
+| +18 =12 -10 | 60% | **about 1870** (95% range roughly 1780-1970) |
+
+That puts it roughly on a par with Stockfish's 1800 level: strong enough to punish blunders and find short tactics (the tests check mates in one and two, forks and discovered checks), but nowhere near full Stockfish, which is rated around 3600 on the same kind of list.
+
+A few notes on reading that number:
+
+- Stockfish's levels are calibrated at a time control of 60s+0.6s on the CCRL 40/4 computer rating list. These games used 30s+0.3s, and computer-list ratings are not the same as chess.com, Lichess or FIDE ratings.
+- 40 games is a small sample, so the 95% range is about ±100 Elo.
+- Every opening was played twice with colours swapped, clocks were real, and Shatranj never lost on time. All the games are in [`docs/matches/`](docs/matches).
+
+### Does the neural network actually help?
+
+To find out, the same data was also used to fit a **linear** evaluation: one learned weight per piece on each square (a learned piece-square table), with no hidden layer. Shatranj can use either (`Eval` option), so the two can be compared fairly.
+
+| Test | Neural network | Linear | What it shows |
+|---|---|---|---|
+| Error on held-out self-play positions (lower is better) | **0.00328** | 0.00756 | On positions like its training data, the network is far more accurate |
+| Error on positions from real Shatranj games (quiet positions) | 0.0123 | **0.0103** | On positions from real games, it is not |
+| Match at equal fixed depth 4, 40 games | +16 =6 -18 | | About equal (-17 Elo, ±100) |
+| Match on the clock, 10s+0.1s, 80 games | +24 =11 -45 | | The network is **weaker** in play (-93 Elo, range -172 to -23) |
+
+So the honest answer today is **no**. The network fits positions like its training data far better than the linear model, but that advantage does not carry over to the positions that come up in real games, and the linear version wins more games. It is not about speed (both reach depth 6 in about the same time). It is overfitting: about half a million training positions are enough for 768 linear weights, but not for a network with almost 100,000 parameters. Strong NNUE networks are trained on tens of millions of positions or more. The network is the default because building and training one was the point of the project; set `Eval` to `linear` for the strongest version.
+
+How the problem was found and narrowed down:
+
+1. **Version 1** was trained only on positions from Stockfish-played games. It scored 51% against Stockfish 1800 but lost to the linear version (+12 =5 -23).
+2. `evaluate_on_games.py` showed why: on positions from Shatranj's *own* games, version 1 was no more accurate than linear (0.0079 vs 0.0081). It had never seen the kinds of positions its own play creates.
+3. **A linear "skip" connection** (the PSQT idea from Stockfish's NNUE) was tried next. It made things worse (+8 =2 -30) and was dropped.
+4. **Version 2 (current)** adds about 96,000 positions from Shatranj's own self-play, weights them three times, and selects the best epoch on self-play positions. It scored better against Stockfish 1800 (60% against 51%, within the margin of error), but on positions from its own timed games it is still not more accurate than linear, and it still loses to linear over the board.
+
+The fix is more, and more varied, data: several million self-play positions from games at realistic thinking times. That takes many CPU-hours, and the scripts in `training/` already do everything needed.
+
+### How it searches
+
+```mermaid
+flowchart TD
+    GO["go (time / depth / nodes)"] --> ID["Iterative deepening<br/>depth 1, 2, 3 ... until time is up"]
+    ID --> ROOT["Root search<br/>MultiPV: re-search without the moves already found"]
+    ROOT --> ASP["Aspiration window<br/>around the previous score"]
+    ASP --> NM["Negamax alpha-beta (PVS)"]
+    NM --> TT{"Position in the<br/>transposition table?"}
+    TT -- "deep enough" --> CUT["Return stored score"]
+    TT -- "no" --> PRUNE["Reverse futility and<br/>null-move pruning"]
+    PRUNE --> ORDER["Move ordering:<br/>TT move, captures (MVV-LVA),<br/>promotions, killers, history"]
+    ORDER --> LOOP["Search each move<br/>late moves reduced (LMR),<br/>hopeless quiet moves pruned"]
+    LOOP --> NM
+    LOOP --> HORIZON{"Depth 0?"}
+    HORIZON -- "yes" --> QS["Quiescence search<br/>captures until quiet"]
+    QS --> EVAL["Neural network evaluation"]
+```
+
+The chess rules (legal moves, check, repetition) come from python-chess, which is fast and thoroughly tested. Everything that decides *what to look at and how deeply* is Shatranj's own code in `chess_coach/shatranj/search.py`. It searches about 28,000 positions per second on one CPU core.
+
+### The neural network
+
+```mermaid
+flowchart LR
+    B["Position"] --> W["768 inputs<br/>seen from White's side"]
+    B --> K["768 inputs<br/>seen from Black's side"]
+    W --> A1["Accumulator<br/>128 neurons"]
+    K --> A2["Accumulator<br/>128 neurons"]
+    A1 --> S["SCReLU<br/>clip(x, 0, 1) squared"]
+    A2 --> S
+    S --> O["1 output<br/>side to move first"]
+    O --> E["Evaluation<br/>in centipawns"]
+```
+
+- **Inputs:** one per (colour, piece type, square) = 768, seen from each side's point of view with the board flipped for Black. Both views share the same weights.
+- **NNUE trick:** a move changes only 2-4 inputs, so the hidden layer ("accumulator") is updated by adding and subtracting a few weight rows instead of being recomputed. That makes an evaluation cost about 6 microseconds in numpy.
+- **Symmetric by design:** a position and its colour-flipped mirror always get exactly the same score (checked by the tests).
+- **Size:** 98,689 parameters, about 390 KB of weights.
+
+### How it was trained
+
+```mermaid
+flowchart LR
+    G["generate_data.py<br/>Stockfish games from random openings"] --> L["Each quiet position labelled<br/>by a shallow Stockfish search<br/>(3,000 nodes, about depth 9)"]
+    S["generate_data.py --mover shatranj<br/>Shatranj's own self-play"] --> L
+    L --> D[("535,202 positions<br/>96,418 from self-play")]
+    D --> T["train_nnue.py<br/>numpy + scipy, Adam optimiser,<br/>loss in win-probability space"]
+    T --> N["shatranj-nnue.npz"]
+    T --> LIN["shatranj-linear.npz<br/>(baseline: piece-square table)"]
+    N --> M["play_match.py<br/>strength tests"]
+```
+
+The network learns from a strong engine's shallow evaluations ("distillation"). That is how most hobby engines bootstrap their first network, because learning purely from game results, as AlphaZero did, needs millions of self-play games on large GPU clusters. The search that uses the network is entirely Shatranj's own. Training the final network took about 2 seconds per epoch on a laptop CPU.
+
+### Use it in any chess program
+
+```bash
+python -m chess_coach.shatranj
+```
+
+That starts Shatranj as a UCI engine. In Arena, Cute Chess, BanksiaGUI or similar, add a new engine with your Python executable as the command and `-m chess_coach.shatranj` as the arguments, with the project folder as the working directory. Supported options: `Hash`, `MultiPV`, and `Eval` (`nnue` or `linear`).
+
+### Retrain it yourself
+
+```bash
+python training/generate_data.py --workers 4 --positions 1000000   # needs Stockfish
+python training/train_nnue.py --epochs 30 --hidden 128
+python training/play_match.py --engine1 shatranj --engine2 stockfish --elo2 1600 --games 40
+```
+
+More data and a bigger hidden layer (`--hidden 256`) make it stronger. So would a faster language: the same design in C++ or Rust would search far more positions per second.
+
+---
+
 ## Project structure
 
 ```
@@ -155,16 +276,25 @@ chess-vision-coach/
 │   ├── tactics.py             Verified facts: forks, pins, hanging pieces ...
 │   ├── explainer.py           Built-in writer and optional Gemini writer
 │   ├── render.py              SVG board with arrows
-│   └── pipeline.py            recognise() and coach() used by app and CLI
+│   ├── pipeline.py            recognise() and coach() used by app and CLI
+│   └── shatranj/              Our own chess engine
+│       ├── search.py          Alpha-beta search, quiescence, TT, pruning, MultiPV
+│       ├── nnue.py            Neural network evaluation (numpy)
+│       ├── uci.py             UCI protocol (python -m chess_coach.shatranj)
+│       └── weights/           Trained network + linear baseline
 ├── scripts/
 │   ├── analyse.py             CLI: screenshot or FEN -> best move + explanation
 │   ├── calibrate.py           CLI: learn your piece theme
 │   └── make_samples.py        Dev tool: regenerate the sample images
+├── training/
+│   ├── generate_data.py       Self-play positions labelled for training
+│   ├── train_nnue.py          numpy training of the network (and linear baseline)
+│   └── play_match.py          Engine-vs-engine matches with Elo estimate
 ├── data/themes/               Saved piece themes (sample-theme.npz is bundled)
 ├── samples/                   Demo screenshots and a phone photo
 ├── engines/                   Put the Stockfish executable here (not in git)
-├── docs/                      Images used in this README
-├── tests/                     82 pytest tests
+├── docs/                      Images used in this README, match games (PGN)
+├── tests/                     113 pytest tests
 ├── .env.example               All settings, documented
 ├── requirements.txt           Runtime dependencies
 └── requirements-dev.txt       Test and dev dependencies
@@ -258,7 +388,7 @@ Either orientation works. If you change your piece set on chess.com later, just 
 1. **Upload** a screenshot of the position you want to review (or pick a sample).
 2. **Check the position.** The app shows the straightened board next to the position it read, says how it decided the orientation and the side to move, and warns about any square it was unsure about.
 3. **Fix anything wrong** with *Fix a square or the side to move*, the orientation / side-to-move buttons, or by editing the FEN directly.
-4. Click **Analyse position**.
+4. Pick the engine in the sidebar (**Stockfish** or **Shatranj**, our own) and click **Analyse position**.
 5. Read the result:
    - green arrow = best move, red arrow = the opponent's main threat, red squares = your pieces in danger
    - evaluation from White's point of view (`+1.50` = White is 1.5 pawns better, `M3` = mate in 3)
@@ -279,6 +409,9 @@ Either orientation works. If you change your piece set on chess.com later, just 
 # Analyse a screenshot
 python scripts/analyse.py --image samples/white_discovered_check.png
 
+# Same, with our own engine instead of Stockfish
+python scripts/analyse.py --image samples/white_discovered_check.png --engine shatranj
+
 # Your own screenshot, with more thinking time, saving the annotated board
 python scripts/analyse.py --image my_game.png --time 5 --svg result.svg
 
@@ -290,6 +423,9 @@ python scripts/analyse.py --fen "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB
 
 # Learn a theme from the command line instead of the app
 python scripts/calibrate.py --image my_start_position.png --name chesscom-neo
+
+# Run Shatranj as a UCI engine (for chess GUIs)
+python -m chess_coach.shatranj
 ```
 
 Run any script with `--help` to see every option.
@@ -319,10 +455,11 @@ All settings are optional. Put them in `.env` (see `.env.example`) or set them a
 
 | Variable | Default | Meaning |
 |---|---|---|
+| `CHESS_ENGINE` | `stockfish` | Default engine: `stockfish` or `shatranj`. The app's sidebar switch overrides it. |
 | `STOCKFISH_PATH` | *(empty: search automatically)* | Path to the Stockfish executable (or the folder containing it). |
-| `ENGINE_THINK_TIME` | `2.0` | Seconds Stockfish thinks per position. The app also has a slider. |
-| `ENGINE_THREADS` | `2` | CPU threads for Stockfish. |
-| `ENGINE_HASH_MB` | `128` | Stockfish hash table size in MB. |
+| `ENGINE_THINK_TIME` | `2.0` | Seconds the engine thinks per position. The app also has a slider. |
+| `ENGINE_THREADS` | `2` | CPU threads for Stockfish (Shatranj always uses one). |
+| `ENGINE_HASH_MB` | `128` | Hash table size in MB. |
 | `GEMINI_API_KEY` | *(empty: built-in writer)* | Google AI Studio key for Gemini explanations. |
 | `GEMINI_MODEL` | `gemini-flash-latest` | Gemini model id. The default alias always points to the newest Flash model. |
 
@@ -337,7 +474,7 @@ pip install -r requirements-dev.txt
 python -m pytest
 ```
 
-The suite covers board detection (screenshots, cropped boards, tilted photos, non-board images), piece recognition (all samples, a second piece style drawn with a Unicode chess font, calibration from either side), position building (orientation, side to move, en passant, automatic side correction), the tactical facts, the engine wrapper, both explanation writers (Gemini is faked, so no key or internet is needed), the CLI scripts and the Streamlit app itself (via Streamlit's `AppTest`). Engine tests are skipped automatically if Stockfish is not installed.
+The suite covers board detection (screenshots, cropped boards, tilted photos, non-board images), piece recognition (all samples, a second piece style drawn with a Unicode chess font, calibration from either side), position building (orientation, side to move, en passant, automatic side correction), the tactical facts, the engine wrapper, both explanation writers (Gemini is faked, so no key or internet is needed), the CLI scripts and the Streamlit app itself (via Streamlit's `AppTest`). Shatranj has its own tests: the incrementally updated network must equal a full recompute after every move (including castling, en passant and promotions), colour-flipped positions must get identical scores, it must find known mates and tactics, respect time/depth/node limits, treat repetitions as draws, and speak UCI correctly, both directly and through python-chess. Stockfish tests are skipped automatically if Stockfish is not installed.
 
 To regenerate the sample images and the bundled theme (needs CairoSVG, easiest on Linux or WSL):
 
@@ -364,6 +501,18 @@ Passing the turn and asking Stockfish for the opponent's best move is a classic 
 **The LLM only rephrases verified facts.**
 LLMs are bad at calculating chess and will happily invent tactics. So all chess reasoning is done by Stockfish and python-chess, collected into a JSON "facts" object, and Gemini is only asked to phrase it. The prompt forbids adding moves, and answers that do not mention the recommended move are thrown away. If Gemini is unavailable for any reason, the built-in writer takes over, so the app never depends on the network.
 
+**Shatranj: python-chess for the rules, our own code for the thinking.**
+Writing a move generator is a classic source of subtle bugs (castling through check, en passant pins). python-chess's is fast and battle-tested, so Shatranj uses it and spends its own code on what decides playing strength: search, pruning, move ordering and evaluation. The engine speaks UCI, so the app drives it with exactly the same code as Stockfish, and a test checks that it works through python-chess like any real engine.
+
+**A neural network that is cheap enough for Python.**
+The NNUE design means a move only adds or subtracts a few weight rows, so an evaluation costs microseconds even in numpy. The network was trained in win-probability space (sigmoid of the score), so a +9 or +15 position does not dominate the loss.
+
+**Testing whether the network earns its place.**
+A linear piece-square model was trained on the same data as a baseline, and the two were compared on prediction error and in games. The network wins easily on its own validation data but not on positions from real games, and it does not win more games yet. Finding that, and tracking it down to overfitting on too little data (see the Shatranj section), mattered more than a flattering number would have.
+
+**Measuring strength honestly.**
+A rating is only claimed from games: every opening is played with both colours, clocks are real, and the 95% confidence interval is reported alongside the estimate. The opponent is Stockfish with its built-in strength limit, which is calibrated against a public rating list.
+
 **Fail loudly, fix easily.**
 Low-confidence squares, automatic corrections and rule violations are always shown to the user with a reason, and the position can be fixed square by square before analysis. Analysis is blocked for illegal positions instead of sending something unpredictable to the engine.
 
@@ -376,6 +525,7 @@ Low-confidence squares, automatic corrections and rule violations are always sho
 - Drawn arrows, circles or premove highlights on the board can confuse the reader. Fix those squares or retake the screenshot.
 - Very small boards (under about 250 px) and blurry or angled photos reduce accuracy.
 - If you switch piece sets on chess.com, calibrate a new theme.
+- Shatranj is far weaker than Stockfish (see its section above). Use Stockfish when you want the truth about a position, and Shatranj to see how a much smaller engine thinks.
 
 ---
 
@@ -390,7 +540,7 @@ This tool is meant for **reviewing finished games** and studying positions. Usin
 Released under the **GNU General Public License v3.0** (see `LICENSE`), the same license as python-chess and Stockfish.
 
 - [python-chess](https://github.com/niklasf/python-chess) by Niklas Fiekas: move generation, engine communication and SVG boards.
-- [Stockfish](https://stockfishchess.org/): the chess engine (downloaded separately).
+- [Stockfish](https://stockfishchess.org/): the chess engine (downloaded separately). Shatranj's network was trained on positions labelled by Stockfish.
 - [OpenCV](https://opencv.org/), [Streamlit](https://streamlit.io/), [Google Gemini](https://ai.google.dev/).
 - The sample images use python-chess's built-in piece set (by Colin M.L. Burnett).
 
