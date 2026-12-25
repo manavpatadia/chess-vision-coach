@@ -1,5 +1,6 @@
-# Extra tools for development and testing.
+# Extra tools for development, testing and training Shatranj.
 # Install with:  pip install -r requirements-dev.txt
 -r requirements.txt
 pytest>=8.0
+scipy>=1.11                    # sparse matrices for training/train_nnue.py
 CairoSVG>=2.7                  # only needed to regenerate samples (scripts/make_samples.py)
