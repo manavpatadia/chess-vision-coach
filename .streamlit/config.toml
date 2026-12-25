@@ -1,0 +1,7 @@
+# Streamlit settings for this app.
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#769656"

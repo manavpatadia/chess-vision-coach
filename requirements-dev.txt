@@ -1,0 +1,5 @@
+# Extra tools for development and testing.
+# Install with:  pip install -r requirements-dev.txt
+-r requirements.txt
+pytest>=8.0
+CairoSVG>=2.7                  # only needed to regenerate samples (scripts/make_samples.py)

@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local settings and secrets
+.env
+
+# Stockfish binaries are downloaded by each user (see engines/README.md)
+engines/*
+!engines/README.md
+
+# Themes you calibrate contain crops of your chess.com piece set.
+# Only the bundled sample theme is part of the repo.
+data/themes/*.npz
+!data/themes/sample-theme.npz
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

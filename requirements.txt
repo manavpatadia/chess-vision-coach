@@ -1,0 +1,9 @@
+# Runtime dependencies - Python 3.11 or newer.
+# Install with:  pip install -r requirements.txt
+chess>=2.0,<3                  # board, move rules, UCI engine control, SVG drawing
+opencv-python-headless>=4.9    # finding and straightening the board
+numpy>=1.26
+Pillow>=10.0                   # reading images (incl. phone photo rotation)
+streamlit>=1.40                # web app
+python-dotenv>=1.0             # reads settings from .env
+google-genai>=1.0              # optional Gemini explanations (only used with an API key)
