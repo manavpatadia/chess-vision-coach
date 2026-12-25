@@ -6,7 +6,8 @@ Streamlit web app for Chess Vision Coach.
 Upload a chess.com screenshot (or a photo of your screen) and the app will:
     1. find the board and read every piece
     2. let you check and fix the position
-    3. ask Stockfish for the best move and the opponent's threats
+    3. ask a chess engine for the best move and the opponent's threats
+       (Stockfish, or Shatranj - this project's own engine)
     4. explain the result in plain English
 
 Run it with:
@@ -31,7 +32,8 @@ import streamlit as st
 
 from chess_coach.board_detector import BoardNotFoundError, find_board, load_image
 from chess_coach.config import DEFAULT_THEME_NAME, SAMPLES_DIR, THEMES_DIR, load_settings
-from chess_coach.engine import EngineFailedError, EngineNotFoundError, find_stockfish, format_score
+from chess_coach.engine import (ENGINE_LABELS, SHATRANJ, STOCKFISH, EngineFailedError, EngineNotFoundError,
+                                engine_problem, find_stockfish, format_score)
 from chess_coach.piece_recognizer import (CalibrationError, calibrate_theme, list_themes, load_theme,
                                           save_theme)
 from chess_coach.pipeline import Recognition, coach, find_theme, recognise
@@ -136,7 +138,7 @@ def sidebar() -> dict:
     Draw the sidebar and return the chosen options.
 
     Returns:
-        Dict with keys theme_path, think_time, lines, use_gemini, engine_path.
+        Dict with keys theme_path, think_time, lines, use_gemini, engine, engine_ready.
     """
     st.sidebar.header("Settings")
 
@@ -187,12 +189,18 @@ def sidebar() -> dict:
                 st.rerun()
 
     st.sidebar.subheader("Engine")
-    engine_path = find_stockfish(SETTINGS.stockfish_path)
-    if engine_path:
-        st.sidebar.caption(f"Stockfish: `{engine_path}`")
+    choices = [STOCKFISH, SHATRANJ]
+    engine = st.sidebar.radio("Analyse with", choices, format_func=ENGINE_LABELS.get,
+                              index=choices.index(SETTINGS.engine_choice), key="engine_choice")
+    problem = engine_problem(engine, SETTINGS)
+    if problem:
+        st.sidebar.error(problem)
+    elif engine == STOCKFISH:
+        st.sidebar.caption(f"Stockfish: `{find_stockfish(SETTINGS.stockfish_path)}`")
     else:
-        st.sidebar.error("Stockfish not found. Download it from stockfishchess.org and unzip it into "
-                         "the `engines/` folder (see README).")
+        st.sidebar.caption("Shatranj is this project's own engine: a Python alpha-beta search with a "
+                           "small neural network. It is much weaker than Stockfish, so give it more "
+                           "thinking time for better moves.")
     think_time = st.sidebar.slider("Thinking time (seconds)", 0.5, 10.0,
                                    float(min(10.0, max(0.5, SETTINGS.think_time))), 0.5)
     lines = st.sidebar.slider("Candidate moves to show", 1, 5, 3)
@@ -206,7 +214,7 @@ def sidebar() -> dict:
         st.sidebar.caption("Add GEMINI_API_KEY to `.env` to enable Gemini.")
 
     return {"theme_path": theme_path, "think_time": think_time, "lines": lines,
-            "use_gemini": use_gemini, "engine_path": engine_path}
+            "use_gemini": use_gemini, "engine": engine, "engine_ready": not problem}
 
 
 # --------------------------------------------------------------------------
@@ -346,7 +354,8 @@ def main() -> None:
 
     st.title("Chess Vision Coach")
     st.write("Upload a screenshot of a chess position. The app reads the board, finds the best "
-             "move with Stockfish, explains why it is best and shows what your opponent is threatening.")
+             "move with a chess engine (Stockfish or our own Shatranj), explains why it is best and "
+             "shows what your opponent is threatening.")
     st.caption("For reviewing finished games only. Using an engine during a live game breaks "
                "chess.com's Fair Play rules.")
 
@@ -393,24 +402,27 @@ def main() -> None:
     white_at_bottom = result.position.white_at_bottom
     board = position_editor(white_at_bottom)
 
-    can_analyse = board is not None and options["engine_path"] is not None
+    can_analyse = board is not None and options["engine_ready"]
     if st.button("Analyse position", type="primary", disabled=not can_analyse):
-        with st.spinner(f"Stockfish is thinking for {options['think_time']:.1f} s..."):
+        name = ENGINE_LABELS[options["engine"]].split(" (")[0]
+        with st.spinner(f"{name} is thinking for {options['think_time']:.1f} s..."):
             try:
                 report = coach(board, SETTINGS, white_at_bottom, lines=options["lines"],
-                               think_time=options["think_time"], use_gemini=options["use_gemini"])
+                               think_time=options["think_time"], use_gemini=options["use_gemini"],
+                               engine=options["engine"])
             except (EngineNotFoundError, EngineFailedError) as exc:
                 st.error(str(exc))
                 return
-        st.session_state["analysis"] = {"fen": board.fen(), "report": report}
+        st.session_state["analysis"] = {"fen": board.fen(), "engine": options["engine"], "report": report}
 
     analysis = st.session_state.get("analysis")
     if analysis:
-        if board is not None and analysis["fen"] == board.fen():
+        if board is not None and analysis["fen"] == board.fen() and analysis["engine"] == options["engine"]:
             st.divider()
             show_report(analysis["report"], white_at_bottom)
         else:
-            st.caption("The position changed since the last analysis - press **Analyse position** again.")
+            st.caption("The position or the engine changed since the last analysis - press "
+                       "**Analyse position** again.")
 
 
 main()

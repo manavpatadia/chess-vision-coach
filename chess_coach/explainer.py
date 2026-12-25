@@ -87,7 +87,7 @@ def collect_facts(board: chess.Board, report: EngineReport) -> dict:
 
     Args:
         board: Analysed position.
-        report: Stockfish's report for that position.
+        report: The engine's report for that position.
 
     Returns:
         Dict of facts (see the keys below). Empty dict if there is no move.
@@ -100,7 +100,7 @@ def collect_facts(board: chess.Board, report: EngineReport) -> dict:
     threat = report.threat
     threat_move = threat.move if threat.level in ("serious", "minor") else None
     threat_is_mate = threat.mate is not None and threat.mate > 0
-    best_facts = move_facts(board, best.move, best.pv, threat_move, threat_is_mate)
+    best_facts = move_facts(board, best.move, best.pv, threat_move, threat.mate if threat_is_mate else None)
 
     alternatives = []
     for line in report.lines[1:]:
@@ -124,6 +124,7 @@ def collect_facts(board: chess.Board, report: EngineReport) -> dict:
                                      for sq in board.checkers()]
 
     return {
+        "engine": report.engine_name.split()[0] if report.engine_name else "The engine",
         "side_to_move": color_name(us),
         "opponent": color_name(them),
         "evaluation": format_score(best.score_cp, best.mate, us),
@@ -201,7 +202,7 @@ def _what_the_move_does(facts: MoveFacts, mate_in: int | None) -> list[str]:
         sentences.append("Your opponent has to answer the check first, so the attacked piece is very likely lost.")
 
     if facts.sacrifice:
-        sentences.append("It gives up material on purpose (a sacrifice) - Stockfish sees more than enough "
+        sentences.append("It gives up material on purpose (a sacrifice) - the engine sees more than enough "
                          "in return.")
     elif facts.material_won >= 2 and not mate_in:
         sentences.append(f"Following the main line you end up about {facts.material_won} points of "
@@ -251,7 +252,7 @@ def write_builtin(facts: dict) -> str:
     else:
         parts.append("It is the only sensible move in this position.")
 
-    parts.append(f"Stockfish rates the position **{facts['evaluation']}** after this move - "
+    parts.append(f"{facts.get('engine', 'The engine')} rates the position **{facts['evaluation']}** after this move - "
                  f"{facts['verdict']}. Expected line: `{facts['main_line']}`")
 
     parts.append(f"#### Threats from {facts['opponent']}")
@@ -392,7 +393,7 @@ def explain(board: chess.Board, report: EngineReport, use_gemini: bool = False,
 
     Args:
         board: Analysed position.
-        report: Stockfish's report.
+        report: The engine's report.
         use_gemini: Try Gemini first when True.
         api_key: Gemini API key (needed when use_gemini is True).
         model: Gemini model id.
@@ -406,7 +407,7 @@ def explain(board: chess.Board, report: EngineReport, use_gemini: bool = False,
 
     facts = collect_facts(board, report)
     if not facts:
-        return Explanation(text="Stockfish did not return a move for this position.", source="built-in"), {}
+        return Explanation(text="The engine did not return a move for this position.", source="built-in"), {}
 
     warning = ""
     if use_gemini:

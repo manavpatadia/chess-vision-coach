@@ -3,6 +3,12 @@ engine.py
 ---------
 Talks to the Stockfish chess engine through python-chess.
 
+Two engines can be used, and both are driven through the same UCI code:
+
+    stockfish  the world's strongest open-source engine (downloaded separately)
+    shatranj   this project's own engine (chess_coach/shatranj), started as
+               "python -m chess_coach.shatranj"
+
 Two questions are asked for every position:
 
     1. "What are the best moves here?"
@@ -33,8 +39,12 @@ from pathlib import Path
 import chess
 import chess.engine
 
-from .config import ENGINES_DIR, Settings
+from .config import ENGINES_DIR, PROJECT_ROOT, Settings
 from .tactics import material_gain
+
+STOCKFISH = "stockfish"
+SHATRANJ = "shatranj"
+ENGINE_LABELS = {STOCKFISH: "Stockfish", SHATRANJ: "Shatranj (our own engine)"}
 
 # Scores are kept in centipawns (100 = one pawn) from the point of view of
 # the side to move. Mates are turned into a very large number so they can be
@@ -51,11 +61,11 @@ _NOT_ENGINE_SUFFIXES = {".h", ".cpp", ".c", ".txt", ".md", ".zip", ".tar", ".gz"
 
 
 class EngineNotFoundError(RuntimeError):
-    """Raised when no Stockfish executable can be found."""
+    """Raised when the chosen engine cannot be found."""
 
 
 class EngineFailedError(RuntimeError):
-    """Raised when Stockfish starts but crashes or refuses the position."""
+    """Raised when the engine starts but crashes or refuses the position."""
 
 
 @dataclass
@@ -282,24 +292,68 @@ def _passed_turn(board: chess.Board) -> chess.Board | None:
 # Analysis
 # --------------------------------------------------------------------------
 
-def analyse_position(board: chess.Board, settings: Settings, lines: int = 3,
-                     think_time: float | None = None) -> EngineReport:
+def engine_problem(choice: str, settings: Settings) -> str:
     """
-    Run Stockfish on a position: best moves plus the opponent's threat.
+    Check whether an engine can be started, without starting it.
+
+    Args:
+        choice: "stockfish" or "shatranj".
+        settings: App settings.
+
+    Returns:
+        A message describing what is missing, or "" if the engine is ready.
+    """
+    if choice == SHATRANJ:
+        from .shatranj.nnue import DEFAULT_WEIGHTS
+        return "" if DEFAULT_WEIGHTS.is_file() else f"Shatranj's network weights are missing ({DEFAULT_WEIGHTS})."
+    if find_stockfish(settings.stockfish_path) is None:
+        return ("Stockfish was not found. Download it from https://stockfishchess.org/download/ "
+                "and unzip it into the engines/ folder, or set STOCKFISH_PATH in your .env file.")
+    return ""
+
+
+def open_engine(choice: str, settings: Settings) -> chess.engine.SimpleEngine:
+    """
+    Start the chosen engine as a UCI process.
+
+    Args:
+        choice: "stockfish" or "shatranj".
+        settings: App settings (Stockfish path).
+
+    Returns:
+        A running python-chess SimpleEngine. The caller must close it.
+
+    Raises:
+        EngineNotFoundError: The engine is not available.
+    """
+    problem = engine_problem(choice, settings)
+    if problem:
+        raise EngineNotFoundError(problem)
+    if choice == SHATRANJ:
+        from .shatranj import uci_command
+        return chess.engine.SimpleEngine.popen_uci(uci_command(), cwd=str(PROJECT_ROOT))
+    return chess.engine.SimpleEngine.popen_uci(find_stockfish(settings.stockfish_path))
+
+
+def analyse_position(board: chess.Board, settings: Settings, lines: int = 3,
+                     think_time: float | None = None, engine: str | None = None) -> EngineReport:
+    """
+    Run an engine on a position: best moves plus the opponent's threat.
 
     Args:
         board: A legal position (check position_builder.describe_problems first).
-        settings: Engine path, threads and hash size.
+        settings: Engine path, threads, hash size and default engine.
         lines: How many candidate moves to return (1-5).
         think_time: Seconds for the main search. None uses settings.think_time.
             The threat search gets half of it.
+        engine: "stockfish" or "shatranj". None uses settings.engine_choice.
 
     Returns:
         EngineReport.
 
     Raises:
-        EngineNotFoundError: Stockfish could not be found.
-        EngineFailedError: Stockfish crashed or could not be started.
+        EngineNotFoundError: The engine could not be found.
+        EngineFailedError: The engine crashed or could not be started.
     """
     if not board.is_valid():
         raise ValueError("The position is not legal; fix it before analysing.")
@@ -315,28 +369,22 @@ def analyse_position(board: chess.Board, settings: Settings, lines: int = 3,
         report.game_over = "Draw - neither side has enough material to checkmate."
         return report
 
-    path = find_stockfish(settings.stockfish_path)
-    if path is None:
-        raise EngineNotFoundError(
-            "Stockfish was not found. Download it from https://stockfishchess.org/download/ "
-            "and unzip it into the engines/ folder, or set STOCKFISH_PATH in your .env file."
-        )
-
+    choice = engine or settings.engine_choice
     seconds = think_time if think_time is not None else settings.think_time
     lines = max(1, min(5, int(lines)))
 
     try:
-        with chess.engine.SimpleEngine.popen_uci(path) as engine:
+        with open_engine(choice, settings) as process:
             options = {}
-            if "Threads" in engine.options:
+            if "Threads" in process.options:
                 options["Threads"] = settings.engine_threads
-            if "Hash" in engine.options:
+            if "Hash" in process.options:
                 options["Hash"] = settings.engine_hash_mb
             if options:
-                engine.configure(options)
-            report.engine_name = engine.id.get("name", "Stockfish")
+                process.configure(options)
+            report.engine_name = process.id.get("name", ENGINE_LABELS.get(choice, choice))
 
-            infos = engine.analyse(board, chess.engine.Limit(time=seconds), multipv=lines)
+            infos = process.analyse(board, chess.engine.Limit(time=seconds), multipv=lines)
             if isinstance(infos, dict):
                 infos = [infos]
             for info in infos:
@@ -344,25 +392,28 @@ def analyse_position(board: chess.Board, settings: Settings, lines: int = 3,
                 if line is not None:
                     report.lines.append(line)
 
-            report.threat = _find_threat(engine, board, report.lines, seconds / 2)
+            report.threat = _find_threat(process, board, report.lines, seconds / 2)
     except chess.engine.EngineTerminatedError as exc:
+        if choice == SHATRANJ:
+            raise EngineFailedError("Shatranj stopped unexpectedly. Run "
+                                    "'python -m chess_coach.shatranj' to see the error.") from exc
         raise EngineFailedError(
             "Stockfish stopped unexpectedly. If you downloaded an 'avx2' or 'bmi2' "
             "build, your CPU may not support it - try the plain 'x86-64' build."
         ) from exc
     except (OSError, chess.engine.EngineError) as exc:
-        raise EngineFailedError(f"Could not run Stockfish at {path}: {exc}") from exc
+        raise EngineFailedError(f"Could not run {ENGINE_LABELS.get(choice, choice)}: {exc}") from exc
 
     return report
 
 
-def _find_threat(engine: chess.engine.SimpleEngine, board: chess.Board,
+def _find_threat(process: chess.engine.SimpleEngine, board: chess.Board,
                  lines: list[EngineLine], seconds: float) -> ThreatReport:
     """
     Ask the engine what the opponent would do if it were their move.
 
     Args:
-        engine: Running engine.
+        process: Running engine.
         board: Current position.
         lines: Results of the main search (the best line is the baseline).
         seconds: Time for this search.
@@ -376,7 +427,7 @@ def _find_threat(engine: chess.engine.SimpleEngine, board: chess.Board,
     if passed is None or not lines:
         return ThreatReport(level="none")
 
-    info = engine.analyse(passed, chess.engine.Limit(time=max(0.1, seconds)))
+    info = process.analyse(passed, chess.engine.Limit(time=max(0.1, seconds)))
     threat_line = _line_from_info(passed, info)
     if threat_line is None:
         return ThreatReport(level="none")

@@ -7,7 +7,7 @@ The two high-level steps used by both the Streamlit app and the CLI:
         image -> find board -> read 64 squares -> legal position
 
     coach(board, settings)   ->  CoachReport
-        position -> Stockfish (best moves + threat) -> facts -> explanation
+        position -> engine (best moves + threat) -> facts -> explanation
 
 Keeping the steps here means app.py only deals with the user interface and
 the CLI scripts stay a few lines long.
@@ -68,7 +68,7 @@ class CoachReport:
 
     Attributes:
         board: The analysed position.
-        engine: Raw Stockfish results.
+        engine: Raw engine results.
         explanation: Coaching text.
         facts: The facts the explanation was written from.
         svg: Board drawing with arrows.
@@ -108,7 +108,7 @@ def recognise(image: np.ndarray, theme: Theme, orientation: str = AUTO,
 
 def coach(board: chess.Board, settings: Settings, white_at_bottom: bool = True,
           lines: int = 3, think_time: float | None = None,
-          use_gemini: bool = False) -> CoachReport:
+          use_gemini: bool = False, engine: str | None = None) -> CoachReport:
     """
     Analyse a position and explain it.
 
@@ -117,16 +117,17 @@ def coach(board: chess.Board, settings: Settings, white_at_bottom: bool = True,
         settings: App settings (engine and Gemini).
         white_at_bottom: Orientation for the drawing.
         lines: Number of candidate moves to show.
-        think_time: Seconds for Stockfish (None = settings.think_time).
+        think_time: Engine thinking time in seconds (None = settings.think_time).
         use_gemini: Let Gemini phrase the explanation when a key is set.
+        engine: "stockfish" or "shatranj" (None = settings.engine_choice).
 
     Returns:
         CoachReport.
 
     Raises:
-        engine.EngineNotFoundError / engine.EngineFailedError: Stockfish problems.
+        engine.EngineNotFoundError / engine.EngineFailedError: engine problems.
     """
-    report = analyse_position(board, settings, lines=lines, think_time=think_time)
+    report = analyse_position(board, settings, lines=lines, think_time=think_time, engine=engine)
     explanation, facts = explain(board, report, use_gemini=use_gemini,
                                  api_key=settings.gemini_api_key, model=settings.gemini_model)
 

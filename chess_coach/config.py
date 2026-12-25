@@ -84,6 +84,7 @@ class Settings:
     All runtime settings in one immutable object.
 
     Attributes:
+        engine_choice: Default engine, "stockfish" or "shatranj" (our own).
         stockfish_path: Path to the Stockfish executable. Empty string means
             "search for it automatically" (see engine.find_stockfish).
         think_time: Seconds Stockfish spends on the main analysis.
@@ -96,6 +97,7 @@ class Settings:
             when older model ids are retired.
     """
 
+    engine_choice: str
     stockfish_path: str
     think_time: float
     engine_threads: int
@@ -111,7 +113,9 @@ def load_settings() -> Settings:
     Returns:
         Settings with every value filled in (defaults where needed).
     """
+    engine = os.getenv("CHESS_ENGINE", "").strip().lower()
     return Settings(
+        engine_choice=engine if engine in ("stockfish", "shatranj") else "stockfish",
         stockfish_path=os.getenv("STOCKFISH_PATH", "").strip(),
         think_time=max(0.1, _read_float("ENGINE_THINK_TIME", 2.0)),
         engine_threads=max(1, _read_int("ENGINE_THREADS", 2)),

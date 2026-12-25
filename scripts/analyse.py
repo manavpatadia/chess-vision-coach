@@ -6,6 +6,7 @@ explanation and threats out.
 
 Examples:
     python scripts/analyse.py --image samples/white_discovered_check.png
+    python scripts/analyse.py --image samples/white_discovered_check.png --engine shatranj
     python scripts/analyse.py --image my_game.png --side black --time 5
     python scripts/analyse.py --fen "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3"
     python scripts/analyse.py --image my_game.png --svg result.svg --gemini
@@ -49,7 +50,9 @@ def parse_args() -> argparse.Namespace:
                         help="Which side is at the bottom of the screenshot.")
     parser.add_argument("--side", choices=["auto", "white", "black"], default="auto",
                         help="Side to move.")
-    parser.add_argument("--time", type=float, default=None, help="Stockfish thinking time in seconds.")
+    parser.add_argument("--engine", choices=["stockfish", "shatranj"], default=None,
+                        help="Engine to use (default: CHESS_ENGINE from .env, else stockfish).")
+    parser.add_argument("--time", type=float, default=None, help="Engine thinking time in seconds.")
     parser.add_argument("--lines", type=int, default=3, help="Number of candidate moves (1-5).")
     parser.add_argument("--gemini", action="store_true", help="Let Gemini write the explanation.")
     parser.add_argument("--svg", default=None, help="Also save the annotated board to this SVG file.")
@@ -110,7 +113,7 @@ def main() -> int:
     print()
     try:
         report = coach(board, settings, white_at_bottom, lines=args.lines,
-                       think_time=args.time, use_gemini=args.gemini)
+                       think_time=args.time, use_gemini=args.gemini, engine=args.engine)
     except (EngineNotFoundError, EngineFailedError) as exc:
         print(f"Engine error: {exc}")
         return 1

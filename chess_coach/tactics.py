@@ -342,14 +342,14 @@ class MoveFacts:
     stops_threat: bool | None = None
 
 
-def _threat_is_stopped(after: chess.Board, threat: chess.Move, threat_was_mate: bool) -> bool | None:
+def _threat_is_stopped(after: chess.Board, threat: chess.Move, threat_mate_in: int | None) -> bool | None:
     """
     Check whether the opponent's threat still works after our move.
 
     Args:
         after: Position after our move (opponent to move).
         threat: The opponent's threatened move found by the engine.
-        threat_was_mate: True if the threat was a forced mate.
+        threat_mate_in: Mate distance if the threat was a forced mate, else None.
 
     Returns:
         True (stopped), False (still works) or None (cannot tell simply).
@@ -364,8 +364,10 @@ def _threat_is_stopped(after: chess.Board, threat: chess.Move, threat_was_mate: 
     test.push(threat)
     if test.is_checkmate():
         return False
-    if threat_was_mate:
-        return None
+    if threat_mate_in == 1:
+        return True                     # the mate in one is gone
+    if threat_mate_in:
+        return None                     # longer mates cannot be judged this simply
     if captured is None or capturer is None:
         return None
     # Stopped when we can take back and the trade does not lose material.
@@ -374,7 +376,7 @@ def _threat_is_stopped(after: chess.Board, threat: chess.Move, threat_was_mate: 
 
 
 def move_facts(board: chess.Board, move: chess.Move, line: list[chess.Move] | None = None,
-               threat: chess.Move | None = None, threat_was_mate: bool = False) -> MoveFacts:
+               threat: chess.Move | None = None, threat_mate_in: int | None = None) -> MoveFacts:
     """
     Collect the facts about one move.
 
@@ -384,7 +386,7 @@ def move_facts(board: chess.Board, move: chess.Move, line: list[chess.Move] | No
         line: Engine's expected continuation starting with `move`. Used to
             measure material won and to spot sacrifices.
         threat: Opponent's main threat in the current position, if known.
-        threat_was_mate: True if that threat is a forced mate.
+        threat_mate_in: Mate distance if that threat is a forced mate.
 
     Returns:
         MoveFacts.
@@ -455,7 +457,7 @@ def move_facts(board: chess.Board, move: chess.Move, line: list[chess.Move] | No
             facts.sacrifice = material_gain(board, line[:2], us, max_plies=2) <= -2
 
     if threat is not None:
-        facts.stops_threat = _threat_is_stopped(after, threat, threat_was_mate)
+        facts.stops_threat = _threat_is_stopped(after, threat, threat_mate_in)
     return facts
 
 
